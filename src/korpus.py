@@ -5,20 +5,94 @@ import sys
 import config
 
 POLA_ID_CHUNK = re.compile(r"^S\d+_c\d+$")
+POLA_KODE_BERKAS = re.compile(r"^(S\d+)_")
+
+MAKS_KARAKTER = 900      # target panjang chunk dokumen panjang (PDF)
+BATAS_KERAS = 1400       # dipotong paksa walau belum ada akhir kalimat (tabel)
+TUMPANG_TINDIH = 1       # jumlah baris terakhir yang diulang di awal chunk berikutnya
+
+# Sisa navigasi halaman web Bybit yang ikut tercetak ke PDF dan tidak bermakna.
+BARIS_SAMPAH = re.compile(
+    r"^(Help Center\b.*|Last updated on .*|Ask Us Anything|Sign Up|.*•\s*|About|Services|Support|"
+    r"Products|Terms of Service.*|© \d{4}.*|RUN >>|Copy)$"
+)
+PENANDA_AKHIR = ("Was it helpful?", "Related Articles")
+
+
+def _baca_berkas(path):
+    if path.suffix == ".pdf":
+        from pypdf import PdfReader
+        return "\n".join(h.extract_text() or "" for h in PdfReader(path).pages)
+    if path.suffix == ".docx":
+        import docx
+        return "\n".join(p.text for p in docx.Document(path).paragraphs)
+    return path.read_text(encoding="utf-8")
+
+
+def _bersihkan(teks):
+    baris = []
+    for b in teks.splitlines():
+        b = re.sub(r"\s+", " ", b).strip()
+        if b in PENANDA_AKHIR:
+            break
+        if b and not BARIS_SAMPAH.match(b):
+            baris.append(b)
+    return baris
+
+
+def _pecah_baris(baris):
+    """Gabungkan baris menjadi chunk ~MAKS_KARAKTER, putus di akhir kalimat, dengan tumpang tindih."""
+    hasil, kini = [], []
+    for b in baris:
+        kini.append(b)
+        panjang = sum(len(x) + 1 for x in kini)
+        akhir_kalimat = b.endswith((".", ":", "?", "!"))
+        if (panjang >= MAKS_KARAKTER and akhir_kalimat) or panjang >= BATAS_KERAS:
+            hasil.append(kini)
+            kini = kini[-TUMPANG_TINDIH:]
+    if len(kini) > TUMPANG_TINDIH or not hasil:
+        hasil.append(kini)
+    return [" ".join(c) for c in hasil]
+
+
+def _pecah_paragraf(teks):
+    """Berkas teks (.md/.txt): satu paragraf satu chunk, judul dipakai sebagai konteks."""
+    paragraf = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", teks)]
+    return [p for p in paragraf if p and not p.startswith("#")]
 
 
 def bangun_chunk(path_sumber):
     """
     Baca seluruh dokumen di folder data/sumber, lalu pecah menjadi chunk.
 
-    Keluaran berupa list of dict dengan kolom berikut.
-        id      ID chunk berformat kode sumber dan nomor chunk, misalnya "S1_c03"
-        sumber  kode sumber, misalnya "S1", diambil dari awal nama berkas
-        teks    isi chunk
-
-    Strategi pembacaan berkas dan pemecahan chunk ditentukan oleh kelompok.
+    Dokumen PDF/DOCX dipecah per ~900 karakter di batas kalimat dengan tumpang tindih satu baris.
+    Berkas .md/.txt (daftar aturan) dipecah per paragraf sehingga satu aturan menjadi satu chunk.
+    Setiap chunk diawali judul dokumennya agar chunk tetap bermakna saat berdiri sendiri.
+    ID stabil karena urutan berkas dan isi deterministik: kode sumber dari nama berkas + nomor urut.
     """
-    raise NotImplementedError("bangun_chunk belum diimplementasikan")
+    chunks = []
+    terpakai = set()
+    for path in sorted(path_sumber.iterdir(), key=lambda p: (int(p.name[1:].split("_")[0]) if POLA_KODE_BERKAS.match(p.name) else 0, p.name)):
+        m = POLA_KODE_BERKAS.match(path.name)
+        if not m or path.suffix not in (".pdf", ".docx", ".md", ".txt"):
+            continue
+        kode = m.group(1)
+        if kode in terpakai:
+            raise ValueError(f"Lebih dari satu berkas untuk kode {kode}; simpan satu berkas per kode sumber.")
+        terpakai.add(kode)
+
+        teks = _baca_berkas(path)
+        if path.suffix in (".md", ".txt"):
+            judul = next((b.lstrip("# ").strip() for b in teks.splitlines() if b.startswith("#")), path.stem)
+            potongan = _pecah_paragraf(teks)
+        else:
+            baris = _bersihkan(teks)
+            judul, potongan = baris[0], _pecah_baris(baris)
+
+        for i, isi in enumerate(potongan, 1):
+            teks_chunk = isi if isi.startswith(judul) else f"[{judul}] {isi}"
+            chunks.append({"id": f"{kode}_c{i:02d}", "sumber": kode, "teks": teks_chunk})
+    return chunks
 
 
 def simpan_chunk(chunks, path=config.PATH_CHUNKS):
