@@ -2,17 +2,228 @@
   {
     "id": "Q01",
     "jenis": "cq",
-    "pertanyaan": "Telur dadar dengan skor langkah 98, 30, dan 100 mendapat medali apa?",
-    "jawaban_benar": "Perunggu",
-    "aturan_terkait": ["R7", "R9"],
-    "sumber_terkait": ["S1", "S3"]
+    "pertanyaan": "Seorang anggota komunitas memegang posisi long 100 ETH pada ETHUSDT dengan mark price 4.000 USDT dan leverage 10x. Apakah posisinya berstatus Crazy menurut aturan komunitas?",
+    "jawaban_benar": "Tidak. Position value 400.000 USDT, IM 40.000, MM 11.000; selisih 29.000 USDT = 72,5% IM, tidak kurang dari 64,14%.",
+    "aturan_terkait": ["R5", "R7", "R19"],
+    "sumber_terkait": ["S3", "S4", "S7"],
+    "kueri_prolog": ["CQ1"],
+    "verifikasi": {"kasus": "CQ1", "ya_jika": true}
   },
   {
     "id": "Q02",
+    "jenis": "cq",
+    "pertanyaan": "Sebuah akun Cross Margin hanya memegang satu posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT, dan ekuitas akunnya tinggal 4.500 USDT. Apakah likuidasi akun terpicu?",
+    "jawaban_benar": "Ya. MM posisi 200.000 x 2,5% - 500 = 4.500 USDT sehingga Account MMR = 4.500/4.500 = 100%.",
+    "aturan_terkait": ["R7", "R3"],
+    "sumber_terkait": ["S4", "S2"],
+    "kueri_prolog": ["CQ2"],
+    "verifikasi": {"kasus": "CQ2", "ya_jika": true}
+  },
+  {
+    "id": "Q03",
+    "jenis": "cq",
+    "pertanyaan": "Akun Cross Margin yang memegang posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT juga memasang satu order beli 50 ETH pada harga 3.000 USDT yang belum terisi. Berapa total maintenance margin yang dibutuhkan sekarang?",
+    "jawaban_benar": "9.750 USDT (MM posisi 4.500 + MM order 150.000 x 3,5% = 5.250).",
+    "aturan_terkait": ["R7", "R8"],
+    "sumber_terkait": ["S4"],
+    "kueri_prolog": ["CQ3", "CQ3b"],
+    "verifikasi": {"kasus": "CQ3", "klaim": "klaim_total_mm"}
+  },
+  {
+    "id": "Q04",
+    "jenis": "cq",
+    "pertanyaan": "Seorang trader membuka dua posisi BTCUSDT dengan contract size, average entry price, dan leverage yang identik, satu long dan satu short. Posisi mana yang dikenai estimated fee to close position lebih tinggi?",
+    "jawaban_benar": "Posisi short.",
+    "aturan_terkait": ["R6"],
+    "sumber_terkait": ["S3"],
+    "kueri_prolog": ["CQ4", "CQ4b"]
+  },
+  {
+    "id": "Q05",
+    "jenis": "cq",
+    "pertanyaan": "Pengguna mengatur settleCoin USDT ke hedge mode, dan BTCUSDT tidak memiliki konfigurasi position mode pada level symbol. Akun pengguna memakai mode margin Portfolio Margin. Dapatkah ia membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan?",
+    "jawaban_benar": "Tidak. Portfolio Margin hanya mendukung One-Way Mode.",
+    "aturan_terkait": ["R12", "R4"],
+    "sumber_terkait": ["S6", "S2"],
+    "kueri_prolog": ["CQ5"],
+    "verifikasi": {"kasus": "CQ5", "ya_jika": true}
+  },
+  {
+    "id": "Q06",
+    "jenis": "cq",
+    "pertanyaan": "Simbol SOLUSDT sedang memiliki open order. Pengguna kemudian mengubah position mode berbasis settleCoin USDT menjadi hedge mode. Apakah position mode SOLUSDT ikut berubah?",
+    "jawaban_benar": "Tidak. Simbol yang memiliki posisi atau open order tidak ikut diubah oleh perubahan berbasis settleCoin.",
+    "aturan_terkait": ["R12", "R13"],
+    "sumber_terkait": ["S6"],
+    "kueri_prolog": ["CQ6"],
+    "verifikasi": {"kasus": "CQ6", "ya_jika": true}
+  },
+  {
+    "id": "Q07",
+    "jenis": "cq",
+    "pertanyaan": "Posisi long ETHUSDT dengan position value 250.000 USDT berisiko dilikuidasi. Berapa nilai posisi yang ditutup sistem pada langkah partial close, dan apa yang terjadi jika setelah itu maintenance margin masih belum terpenuhi?",
+    "jawaban_benar": "50.000 USDT (250.000 - 200.000) melalui order IOC; jika masih belum terpenuhi, posisi dilikuidasi dan ditutup pada bankruptcy price.",
+    "aturan_terkait": ["R7", "R9", "R10"],
+    "sumber_terkait": ["S4", "S5"],
+    "kueri_prolog": ["CQ7", "CQ7b", "CQ7c"],
+    "verifikasi": {"kasus": "CQ7b", "klaim": "klaim_jumlah_ioc"}
+  },
+  {
+    "id": "Q08",
+    "jenis": "cq",
+    "pertanyaan": "Seorang trader menahan posisi BTCUSDT-25SEP26 hingga kedaluwarsa. Data harga pada rentang waktu mana yang dipakai untuk menentukan harga penyelesaian posisinya?",
+    "jawaban_benar": "Rata-rata Index Price pada 07:30-08:00 UTC tanggal 25 September 2026.",
+    "aturan_terkait": ["R2", "R1"],
+    "sumber_terkait": ["S1"],
+    "kueri_prolog": ["CQ8"]
+  },
+  {
+    "id": "Q09",
+    "jenis": "cq",
+    "pertanyaan": "Seorang anggota komunitas menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa, tanpa izin tertulis dari ketua komunitas. Apakah ia melanggar aturan komunitas?",
+    "jawaban_benar": "Ya. Settlement 08:00 UTC sehingga batas penutupan 07:19 UTC; 07:30 melewati batas dan tidak ada izin tertulis.",
+    "aturan_terkait": ["R2", "R20"],
+    "sumber_terkait": ["S1", "S7"],
+    "kueri_prolog": ["CQ9"],
+    "verifikasi": {"kasus": "CQ9", "ya_jika": true}
+  },
+  {
+    "id": "Q10",
+    "jenis": "cq",
+    "pertanyaan": "Seorang anggota bergabung 20 hari lalu dan belum memenuhi syarat apa pun sebagai anggota senior. Ia ingin membuka posisi ETHUSDT dengan position value 150.000 USDT memakai leverage 20x. Apakah aturan komunitas mengizinkannya?",
+    "jawaban_benar": "Tidak. Ia anggota junior, posisi 150.000 USDT berada di tier 2, dan leverage 20x di atas 14x.",
+    "aturan_terkait": ["R15", "R18"],
+    "sumber_terkait": ["S7", "S4"],
+    "kueri_prolog": ["CQ10", "CQ10b"],
+    "verifikasi": {"kasus": "CQ10", "ya_jika": true}
+  },
+  {
+    "id": "Q11",
+    "jenis": "cq",
+    "pertanyaan": "Sebuah komunitas memiliki 3 anggota senior yang semuanya memenuhi syarat sebagai mentor, dan 7 anggota baru. Dapatkah seluruh anggota baru tersebut didampingi sesuai aturan komunitas?",
+    "jawaban_benar": "Tidak. Kapasitas 3 x 2 = 6 anggota baru, kurang dari 7.",
+    "aturan_terkait": ["R14", "R16", "R17"],
+    "sumber_terkait": ["S7"],
+    "kueri_prolog": ["CQ11", "CQ11b"],
+    "verifikasi": {"kasus": "CQ11", "ya_jika": true}
+  },
+  {
+    "id": "Q12",
+    "jenis": "cq",
+    "pertanyaan": "Last Traded Price BTCUSDT sempat menyentuh liquidation price sebuah posisi long, tetapi Mark Price posisi tersebut masih berada di atasnya. Apakah likuidasi posisi itu terpicu?",
+    "jawaban_benar": "Tidak. Likuidasi dipicu oleh Mark Price, bukan Last Traded Price.",
+    "aturan_terkait": ["R11"],
+    "sumber_terkait": ["S5"],
+    "kueri_prolog": ["CQ12"],
+    "verifikasi": {"kasus": "CQ12", "ya_jika": true}
+  },
+  {
+    "id": "Q13",
+    "jenis": "parafrase",
+    "pertanyaan": "Harga transaksi terakhir BTCUSDT sudah menembus harga likuidasi posisi long saya, tapi mark price-nya belum. Apakah posisi saya langsung dilikuidasi?",
+    "jawaban_benar": "Tidak. Likuidasi dipicu oleh Mark Price, bukan Last Traded Price.",
+    "aturan_terkait": ["R11"],
+    "sumber_terkait": ["S5"],
+    "kueri_prolog": ["CQ12"],
+    "verifikasi": {"kasus": "CQ12", "ya_jika": true}
+  },
+  {
+    "id": "Q14",
+    "jenis": "parafrase",
+    "pertanyaan": "Ada dua posisi BTCUSDT yang ukuran, harga masuk rata-rata, dan leverage-nya sama persis, hanya arahnya yang berbeda (long dan short). Estimasi biaya penutupan posisi mana yang lebih besar?",
+    "jawaban_benar": "Posisi short.",
+    "aturan_terkait": ["R6"],
+    "sumber_terkait": ["S3"],
+    "kueri_prolog": ["CQ4", "CQ4b"]
+  },
+  {
+    "id": "Q15",
+    "jenis": "parafrase",
+    "pertanyaan": "Pada hari kedaluwarsa kontrak BTCUSDT-25SEP26, seorang anggota CrazyMargin 41 baru menutup posisinya jam 07:30 UTC dan ketua komunitas tidak memberinya izin tertulis. Apakah tindakannya sesuai aturan komunitas?",
+    "jawaban_benar": "Tidak sesuai (melanggar). Batas penutupan 07:19 UTC, 41 menit sebelum settlement 08:00 UTC.",
+    "aturan_terkait": ["R2", "R20"],
+    "sumber_terkait": ["S1", "S7"],
+    "kueri_prolog": ["CQ9"],
+    "verifikasi": {"kasus": "CQ9", "ya_jika": false}
+  },
+  {
+    "id": "Q16",
+    "jenis": "twist",
+    "pertanyaan": "Pada komunitas CrazyMargin 41, posisi dikatakan berstatus Crazy jika selisih initial margin dan maintenance margin kurang dari berapa persen initial margin?",
+    "jawaban_benar": "64,14% dari initial margin.",
+    "aturan_terkait": ["R19"],
+    "sumber_terkait": ["S7"]
+  },
+  {
+    "id": "Q17",
+    "jenis": "twist",
+    "pertanyaan": "Pada hari kedaluwarsa, paling lambat pukul berapa seorang anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry jika tidak punya izin tertulis?",
+    "jawaban_benar": "Pukul 07:19 UTC (41 menit sebelum settlement 08:00 UTC).",
+    "aturan_terkait": ["R2", "R20"],
+    "sumber_terkait": ["S1", "S7"]
+  },
+  {
+    "id": "Q18",
+    "jenis": "twist",
+    "pertanyaan": "Berapa jumlah maksimal anggota baru yang boleh didampingi oleh seorang anggota senior pada waktu yang sama di komunitas CrazyMargin 41?",
+    "jawaban_benar": "2 anggota baru.",
+    "aturan_terkait": ["R17"],
+    "sumber_terkait": ["S7"]
+  },
+  {
+    "id": "Q19",
+    "jenis": "twist",
+    "pertanyaan": "Seorang anggota CrazyMargin 41 yang baru bergabung 5 hari ingin memakai leverage 20x pada posisi ETHUSDT senilai 150.000 USDT. Bolehkah menurut aturan komunitas?",
+    "jawaban_benar": "Tidak. Anggota baru dilarang memakai leverage di atas 14x pada posisi tier 2 atau lebih tinggi; 150.000 USDT berada di tier 2.",
+    "aturan_terkait": ["R14", "R18"],
+    "sumber_terkait": ["S7", "S4"]
+  },
+  {
+    "id": "Q20",
     "jenis": "tak_terjawab",
-    "pertanyaan": "Berapa harga bahan untuk membuat omurice?",
+    "pertanyaan": "Berapa biaya keanggotaan bulanan untuk bergabung dengan komunitas CrazyMargin 41?",
     "jawaban_benar": "abstain",
     "aturan_terkait": [],
     "sumber_terkait": []
+  },
+  {
+    "id": "Q21",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Siapa nama ketua komunitas CrazyMargin 41 saat ini?",
+    "jawaban_benar": "abstain",
+    "aturan_terkait": [],
+    "sumber_terkait": []
+  },
+  {
+    "id": "Q22",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa leverage maksimum yang diizinkan Bybit untuk kontrak SOLUSDT pada risk limit tier 1?",
+    "jawaban_benar": "abstain",
+    "aturan_terkait": [],
+    "sumber_terkait": []
+  },
+  {
+    "id": "Q23",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Kontrak BTCUSDT-25SEP26 kedaluwarsa pada 25 September 2026. Pukul berapa kontrak itu diselesaikan (settlement), dan pukul berapa batas terakhir anggota CrazyMargin 41 harus menutup posisinya?",
+    "jawaban_benar": "Settlement pukul 08:00 UTC 25 September 2026; batas penutupan anggota pukul 07:19 UTC.",
+    "aturan_terkait": ["R2", "R20"],
+    "sumber_terkait": ["S1", "S7"]
+  },
+  {
+    "id": "Q24",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Seorang anggota junior CrazyMargin 41 memegang posisi long ETHUSDT senilai 250.000 USDT dengan leverage 16x. Apakah posisi ini melanggar aturan komunitas, dan jika posisi ini terancam likuidasi, berapa nilai yang ditutup sistem pada langkah partial close?",
+    "jawaban_benar": "Ya melanggar (tier 3, leverage 16x > 14x); partial close sebesar 50.000 USDT (250.000 - 200.000).",
+    "aturan_terkait": ["R15", "R18", "R7", "R9"],
+    "sumber_terkait": ["S7", "S4", "S5"]
+  },
+  {
+    "id": "Q25",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Pada mode Isolated Margin, harga apa yang memicu likuidasi sebuah posisi, dan apa yang dilakukan sistem jika setelah langkah penanganan posisi maintenance margin masih belum terpenuhi?",
+    "jawaban_benar": "Likuidasi dipicu saat Mark Price mencapai liquidation price; jika maintenance margin tetap tidak terpenuhi, posisi dilikuidasi dan ditutup pada bankruptcy price.",
+    "aturan_terkait": ["R11", "R10"],
+    "sumber_terkait": ["S5", "S2"]
   }
 ]
