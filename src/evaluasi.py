@@ -25,11 +25,20 @@ def muat_pertanyaan(path=config.PATH_PERTANYAAN):
     return daftar
 
 
+KOLOM_DIPERTAHANKAN = ("benar_rag", "benar_tanpa_retrieval", "kategori_kesalahan", "catatan",
+                       "prolog", "benar_prolog", "faithfulness", "verifikasi_prolog")
+
+
 def muat_hasil_lama(path=config.PATH_HASIL):
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
         return {h["id"]: h for h in json.load(f)}
+
+
+def simpan_hasil(hasil, path=config.PATH_HASIL):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(hasil, f, ensure_ascii=False, indent=2)
 
 
 def main():
@@ -48,14 +57,10 @@ def main():
             "rag": keluaran_rag,
             "peringatan_rag": peringatan,
             "tanpa_retrieval": keluaran_tanpa["jawaban"],
-            "benar_rag": lama.get("benar_rag"),
-            "benar_tanpa_retrieval": lama.get("benar_tanpa_retrieval"),
-            "kategori_kesalahan": lama.get("kategori_kesalahan"),
-            "catatan": lama.get("catatan"),
+            **{k: lama.get(k) for k in KOLOM_DIPERTAHANKAN},
         })
 
-    with open(config.PATH_HASIL, "w", encoding="utf-8") as f:
-        json.dump(hasil, f, ensure_ascii=False, indent=2)
+    simpan_hasil(hasil)
     print(f"Hasil disimpan ke {config.PATH_HASIL}. Isi kolom benar_rag, benar_tanpa_retrieval, "
           "dan kategori_kesalahan secara manual.", file=sys.stderr)
 
