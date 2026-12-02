@@ -220,7 +220,7 @@ def _rapikan(data, chunk_terambil, aturan_boleh):
     abstain = data.get("abstain") is True
 
     if abstain or not jawaban or not sitasi:
-        return {"jawaban": jawaban if abstain and jawaban else ALASAN_TIDAK_CUKUP,
+        return {"jawaban": jawaban if abstain and len(jawaban.split()) >= 3 else ALASAN_TIDAK_CUKUP,
                 "abstain": True, "sitasi": [], "langkah_penalaran": []}
     return {"jawaban": jawaban, "abstain": False, "sitasi": sitasi, "langkah_penalaran": langkah}
 
