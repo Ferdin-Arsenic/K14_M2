@@ -6,7 +6,7 @@ OLLAMA_URL = "http://localhost:11434"
 MODEL_LLM = "qwen3:4b"
 MODEL_EMBEDDING = "bge-m3"  # multibahasa: pertanyaan berbahasa Indonesia, S1-S6 berbahasa Inggris
 TEMPERATURE = 0
-TIMEOUT_DETIK = 300
+TIMEOUT_DETIK = 900
 
 JUMLAH_CHUNK = 6
 

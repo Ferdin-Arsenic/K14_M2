@@ -45,13 +45,17 @@ def main():
     daftar = muat_pertanyaan()
     chunks = korpus.muat_chunk()
     hasil_lama = muat_hasil_lama()
+    lanjut = "--lanjut" in sys.argv
     hasil = []
 
     for q in daftar:
+        lama = hasil_lama.get(q["id"], {})
+        if lanjut and lama.get("rag") and lama.get("tanpa_retrieval") is not None:
+            hasil.append({**q, **lama})
+            continue
         print(f"Menjalankan {q['id']}", file=sys.stderr)
         keluaran_rag, peringatan = jalankan(q["pertanyaan"], chunks=chunks)
         keluaran_tanpa, _ = jalankan(q["pertanyaan"], tanpa_retrieval=True)
-        lama = hasil_lama.get(q["id"], {})
         hasil.append({
             **q,
             "rag": keluaran_rag,
@@ -59,6 +63,8 @@ def main():
             "tanpa_retrieval": keluaran_tanpa["jawaban"],
             **{k: lama.get(k) for k in KOLOM_DIPERTAHANKAN},
         })
+        sisa = [hasil_lama[r["id"]] for r in daftar[len(hasil):] if r["id"] in hasil_lama]
+        simpan_hasil(hasil + sisa)
 
     simpan_hasil(hasil)
     print(f"Hasil disimpan ke {config.PATH_HASIL}. Isi kolom benar_rag, benar_tanpa_retrieval, "
