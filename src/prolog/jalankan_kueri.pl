@@ -1,5 +1,3 @@
-% Menjalankan kasus CQ Milestone 1 sebagai kueri classify/2 dan mencetak hasilnya sebagai JSON per baris.
-% Pemakaian (dari folder ini): swipl jalankan_kueri.pl kasus_cq.json CQ1 CQ2 ...
 :- use_module(library(http/json)).
 :- use_module(library(time)).
 :- ['kb.pl'].
