@@ -1,0 +1,2807 @@
+[
+  {
+    "id": "Q01",
+    "jenis": "cq",
+    "pertanyaan": "Seorang anggota komunitas memegang posisi long 100 ETH pada ETHUSDT dengan mark price 4.000 USDT dan leverage 10x. Apakah posisinya berstatus Crazy menurut aturan komunitas?",
+    "jawaban_benar": "Tidak. Position value 400.000 USDT, IM 40.000, MM 11.000; selisih 29.000 USDT = 72,5% IM, tidak kurang dari 64,14%.",
+    "aturan_terkait": [
+      "R5",
+      "R7",
+      "R19"
+    ],
+    "sumber_terkait": [
+      "S3",
+      "S4",
+      "S7"
+    ],
+    "kueri_prolog": [
+      "CQ1"
+    ],
+    "verifikasi": {
+      "kasus": "CQ1",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Seorang anggota komunitas memegang posisi long 100 ETH pada ETHUSDT dengan mark price 4.000 USDT dan leverage 10x. Apakah posisinya berstatus Crazy menurut aturan komunitas?",
+      "jawaban": "Tidak, tidak ada informasi cukup untuk menghitung selisih antara initial margin dan maintenance margin",
+      "abstain": false,
+      "sitasi": [
+        "S8_c20"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Posisi anggota berstatus Crazy jika selisih antara initial margin dan maintenance margin kurang dari 64,14% initial margin",
+          "sitasi": [
+            "S8_c20"
+          ],
+          "aturan": "R19"
+        },
+        {
+          "klaim": "Untuk menentukan apakah posisi berstatus Crazy, perlu menghitung selisih antara initial margin dan maintenance margin",
+          "sitasi": [
+            "S8_c20"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Dari data yang diberikan, tidak ada informasi tentang nilai initial margin dan maintenance margin untuk posisi long 100 ETH pada ETHUSDT dengan mark price 4.000 USDT dan leverage 10x",
+          "sitasi": [
+            "S8_c20"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c20",
+        "S8_c19",
+        "S8_c07",
+        "S8_c18",
+        "S8_c15",
+        "S8_c17"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Ya, posisinya berstatus Crazy karena leverage 10x dianggap sangat berisiko tinggi menurut aturan komunitas.",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "konteks_diabaikan",
+    "catatan": "Jawaban 'Tidak' cocok tetapi alasannya 'informasi tidak cukup' padahal S8_c20 (ambang 64,14%) terambil.",
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ1",
+        "kueri": "classify(posisi_cq1, posisi_crazy)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": null,
+    "verifikasi_prolog": {
+      "kasus": "CQ1",
+      "kueri": "classify(posisi_cq1, posisi_crazy)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q02",
+    "jenis": "cq",
+    "pertanyaan": "Sebuah akun Cross Margin hanya memegang satu posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT, dan ekuitas akunnya tinggal 4.500 USDT. Apakah likuidasi akun terpicu?",
+    "jawaban_benar": "Ya. MM posisi 200.000 x 2,5% - 500 = 4.500 USDT sehingga Account MMR = 4.500/4.500 = 100%.",
+    "aturan_terkait": [
+      "R7",
+      "R3"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S2"
+    ],
+    "kueri_prolog": [
+      "CQ2"
+    ],
+    "verifikasi": {
+      "kasus": "CQ2",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Sebuah akun Cross Margin hanya memegang satu posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT, dan ekuitas akunnya tinggal 4.500 USDT. Apakah likuidasi akun terpicu?",
+      "jawaban": "Tidak, likuidasi tidak terpicu",
+      "abstain": false,
+      "sitasi": [
+        "S8_c04",
+        "S8_c11",
+        "S8_c07"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Akun Cross Margin memiliki Account Maintenance Margin Rate yang mencapai 100%.",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R3"
+        },
+        {
+          "klaim": "Posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT memiliki nilai posisi = 50 * 4.000 = 20.000 USDT.",
+          "sitasi": [
+            "S8_c07"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Ekuitas akun 4.500 USDT lebih kecil daripada nilai posisi 20.000 USDT, sehingga Account Maintenance Margin Rate = (Ekuitas Akun / Nilai Posisi) * 100% = (4.500 / 20.000) * 100% = 22.5%.",
+          "sitasi": [
+            "S8_c11"
+          ],
+          "aturan": "R10"
+        },
+        {
+          "klaim": "Account Maintenance Margin Rate 22.5% tidak mencapai 100%, sehingga likuidasi tidak terpicu.",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R3"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c04",
+        "S8_c12",
+        "S8_c07",
+        "S8_c05",
+        "S8_c11",
+        "S8_c10"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Ya, likuidasi terpicu karena ekuitas akun (4.500 USDT) lebih kecil dari nilai posisi (200.000 USDT).",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "retrieval_gagal",
+    "catatan": "Yang terambil hanya aturan S8 (R3 dll.); tabel tier dan MMR (S4) tidak terambil sehingga Account MMR tidak bisa dihitung.",
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ2",
+        "kueri": "classify(akun_cq2, likuidasi_akun_terpicu)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": null,
+    "verifikasi_prolog": {
+      "kasus": "CQ2",
+      "kueri": "classify(akun_cq2, likuidasi_akun_terpicu)",
+      "hasil_prolog": true,
+      "jawaban_prolog": "Ya",
+      "jawaban_rag": "Tidak",
+      "status": "bertentangan"
+    }
+  },
+  {
+    "id": "Q03",
+    "jenis": "cq",
+    "pertanyaan": "Akun Cross Margin yang memegang posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT juga memasang satu order beli 50 ETH pada harga 3.000 USDT yang belum terisi. Berapa total maintenance margin yang dibutuhkan sekarang?",
+    "jawaban_benar": "9.750 USDT (MM posisi 4.500 + MM order 150.000 x 3,5% = 5.250).",
+    "aturan_terkait": [
+      "R7",
+      "R8"
+    ],
+    "sumber_terkait": [
+      "S4"
+    ],
+    "kueri_prolog": [
+      "CQ3",
+      "CQ3b"
+    ],
+    "verifikasi": {
+      "kasus": "CQ3",
+      "klaim": "klaim_total_mm"
+    },
+    "rag": {
+      "pertanyaan": "Akun Cross Margin yang memegang posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT juga memasang satu order beli 50 ETH pada harga 3.000 USDT yang belum terisi. Berapa total maintenance margin yang dibutuhkan sekarang?",
+      "jawaban": "170000 USDT",
+      "abstain": false,
+      "sitasi": [
+        "S8_c09",
+        "S8_c04",
+        "S8_c08"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Akun Cross Margin yang memegang posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT juga memasang satu order beli 50 ETH pada harga 3.000 USDT yang belum terisi. Total maintenance margin yang dibutuhkan sekarang adalah jumlah maintenance margin dari posisi yang belum terisi dan order yang belum terisi.",
+          "sitasi": [
+            "S8_c09"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Pada mode Cross Margin dan Portfolio Margin, likuidasi terpicu ketika Account Maintenance Margin Rate mencapai 100% (R3).",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R3"
+        },
+        {
+          "klaim": "Maintenance margin dari order yang belum terisi dihitung memakai MMR tier yang ditentukan oleh penjumlahan position value dan order value (R8).",
+          "sitasi": [
+            "S8_c09"
+          ],
+          "aturan": "R8"
+        },
+        {
+          "klaim": "Position value untuk posisi long 50 ETH pada ETHUSDT dengan mark price 4.000 USDT adalah 50 * 4.000 = 20.000 USDT.",
+          "sitasi": [
+            "S8_c09"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Order value untuk order beli 50 ETH pada harga 3.000 USDT yang belum terisi adalah 50 * 3.000 = 150.000 USDT.",
+          "sitasi": [
+            "S8_c09"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Total value = position value + order value = 20.000 + 150.000 = 170.000 USDT.",
+          "sitasi": [
+            "S8_c09"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Maintenance margin rate untuk Cross Margin dihitung berdasarkan total value (170.000 USDT) dan maintenance margin rate tier yang lebih tinggi (R7).",
+          "sitasi": [
+            "S8_c08"
+          ],
+          "aturan": "R7"
+        },
+        {
+          "klaim": "Total maintenance margin yang dibutuhkan sekarang adalah 100% dari total value (170.000 USDT) karena likuidasi terpicu ketika Account Maintenance Margin Rate mencapai 100% (R3).",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R3"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c09",
+        "S8_c04",
+        "S8_c10",
+        "S8_c07",
+        "S8_c08",
+        "S8_c14"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "20.000 USDT",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "retrieval_gagal",
+    "catatan": "Tabel tier dan MMR (S4) tidak terambil; jawaban 170000 tidak sesuai kunci 9.750.",
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ3",
+        "kueri": "classify(akun_cq3, klaim_total_mm_benar)"
+      },
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ3b",
+        "kueri": "classify(akun_cq3, klaim_total_mm_benar)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": null,
+    "verifikasi_prolog": {
+      "kasus": "CQ3",
+      "kueri": "classify(akun_cq3, klaim_total_mm_benar)",
+      "klaim_rag": "170000",
+      "hasil_prolog": false,
+      "status": "bertentangan"
+    }
+  },
+  {
+    "id": "Q04",
+    "jenis": "cq",
+    "pertanyaan": "Seorang trader membuka dua posisi BTCUSDT dengan contract size, average entry price, dan leverage yang identik, satu long dan satu short. Posisi mana yang dikenai estimated fee to close position lebih tinggi?",
+    "jawaban_benar": "Posisi short.",
+    "aturan_terkait": [
+      "R6"
+    ],
+    "sumber_terkait": [
+      "S3"
+    ],
+    "kueri_prolog": [
+      "CQ4",
+      "CQ4b"
+    ],
+    "rag": {
+      "pertanyaan": "Seorang trader membuka dua posisi BTCUSDT dengan contract size, average entry price, dan leverage yang identik, satu long dan satu short. Posisi mana yang dikenai estimated fee to close position lebih tinggi?",
+      "jawaban": "Posisi short",
+      "abstain": false,
+      "sitasi": [
+        "S8_c07"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Dari aturan R6, estimated fee to close position untuk arah short lebih tinggi daripada arah long pada posisi dengan contract size, average entry price, dan leverage yang sama.",
+          "sitasi": [
+            "S8_c07"
+          ],
+          "aturan": "R6"
+        },
+        {
+          "klaim": "Karena pertanyaan menyatakan bahwa contract size, average entry price, dan leverage identik untuk kedua posisi, maka kondisi yang diperlukan untuk R6 terpenuhi.",
+          "sitasi": [
+            "S8_c07"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c07",
+        "S8_c19",
+        "S8_c08",
+        "S8_c06",
+        "S8_c20",
+        "S3_c02"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Keduanya sama",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ4",
+        "kueri": "classify(posisi_cq4_short, posisi_fee_tutup_lebih_tinggi)"
+      },
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ4b",
+        "kueri": "classify(posisi_cq4_long, posisi_fee_tutup_lebih_tinggi)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c07"
+      ],
+      "keluaran": {
+        "pertanyaan": "Seorang trader membuka dua posisi BTCUSDT dengan contract size, average entry price, dan leverage yang identik, satu long dan satu short. Posisi mana yang dikenai estimated fee to close position lebih tinggi?",
+        "jawaban": "Posisi short",
+        "abstain": false,
+        "sitasi": [
+          "S3_c02"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Posisi short memiliki estimated fee to close yang lebih tinggi dibandingkan posisi long karena rumus berbeda.",
+            "sitasi": [
+              "S3_c02"
+            ],
+            "aturan": "R5"
+          },
+          {
+            "klaim": "Rumus estimated fee to close untuk short position adalah Position Size × Entry Price × (1 + 1 / Leverage) × Taker Fee Rate, sedangkan untuk long position adalah Position Size × Entry Price × (1 − 1 / Leverage) × Taker Fee Rate.",
+            "sitasi": [
+              "S3_c02"
+            ],
+            "aturan": "R5"
+          },
+          {
+            "klaim": "Karena leverage dan posisi identik, maka (1 + 1 / Leverage) > (1 − 1 / Leverage) untuk semua nilai leverage positif.",
+            "sitasi": [
+              "S3_c02"
+            ],
+            "aturan": "R5"
+          },
+          {
+            "klaim": "Oleh karena itu, estimated fee to close untuk short position lebih besar daripada long position.",
+            "sitasi": [
+              "S3_c02"
+            ],
+            "aturan": "R5"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c19",
+          "S8_c08",
+          "S8_c06",
+          "S8_c20",
+          "S3_c02",
+          "S4_c07"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q05",
+    "jenis": "cq",
+    "pertanyaan": "Pengguna mengatur settleCoin USDT ke hedge mode, dan BTCUSDT tidak memiliki konfigurasi position mode pada level symbol. Akun pengguna memakai mode margin Portfolio Margin. Dapatkah ia membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan?",
+    "jawaban_benar": "Tidak. Portfolio Margin hanya mendukung One-Way Mode.",
+    "aturan_terkait": [
+      "R12",
+      "R4"
+    ],
+    "sumber_terkait": [
+      "S6",
+      "S2"
+    ],
+    "kueri_prolog": [
+      "CQ5"
+    ],
+    "verifikasi": {
+      "kasus": "CQ5",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Pengguna mengatur settleCoin USDT ke hedge mode, dan BTCUSDT tidak memiliki konfigurasi position mode pada level symbol. Akun pengguna memakai mode margin Portfolio Margin. Dapatkah ia membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan?",
+      "jawaban": "Tidak, pengguna tidak dapat membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan karena mode margin Portfolio Margin hanya memungkinkan One-Way Mode.",
+      "abstain": false,
+      "sitasi": [
+        "S8_c05",
+        "S8_c13"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Pengguna tidak dapat membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan karena mode margin Portfolio Margin hanya memungkinkan One-Way Mode.",
+          "sitasi": [
+            "S8_c05"
+          ],
+          "aturan": "R4"
+        },
+        {
+          "klaim": "Pengguna tidak dapat membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan karena posisi mode BTCUSDT ditentukan oleh level coin (karena tidak ada konfigurasi pada level symbol).",
+          "sitasi": [
+            "S8_c13"
+          ],
+          "aturan": "R12"
+        },
+        {
+          "klaim": "Pengguna tidak dapat membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan karena mode margin Portfolio Margin memakai One-Way Mode yang tidak mendukung posisi dual (Buy dan Sell).",
+          "sitasi": [
+            "S8_c05"
+          ],
+          "aturan": "R4"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c14",
+        "S8_c13",
+        "S8_c05",
+        "S8_c04",
+        "S8_c19",
+        "S8_c08"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak, karena BTCUSDT tidak memiliki konfigurasi position mode pada level symbol sehingga tidak dapat membuka posisi Buy dan Sell secara bersamaan.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ5",
+        "kueri": "classify(usulan_hedge_cq5, boleh_buka_buy_sell)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c05",
+        "S8_c13"
+      ],
+      "keluaran": {
+        "pertanyaan": "Pengguna mengatur settleCoin USDT ke hedge mode, dan BTCUSDT tidak memiliki konfigurasi position mode pada level symbol. Akun pengguna memakai mode margin Portfolio Margin. Dapatkah ia membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c14",
+          "S8_c04",
+          "S8_c19",
+          "S8_c08",
+          "S8_c07",
+          "S8_c06"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Pengguna tidak dapat membuka posisi Buy dan Sell pada BTCUSDT secara bersamaan karena mode position mode berbasis settleCoin tidak diaktifkan untuk BTCUSDT",
+            "sitasi": [
+              "S8_c14"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Pada mode Cross Margin dan Portfolio Margin, likuidasi terpicu ketika Account Maintenance Margin Rate mencapai 100% (R3)",
+            "sitasi": [
+              "S8_c04"
+            ],
+            "aturan": "R3"
+          },
+          {
+            "klaim": "Anggota baru dan junior dilarang memakai leverage di atas 14x pada posisi yang berada di risk limit tier 2 atau lebih tinggi (R18)",
+            "sitasi": [
+              "S8_c19"
+            ],
+            "aturan": "R18"
+          },
+          {
+            "klaim": "Bagian nilai posisi yang melewati batas suatu tier dihitung memakai maintenance margin rate tier yang lebih tinggi (R7)",
+            "sitasi": [
+              "S8_c08"
+            ],
+            "aturan": "R7"
+          },
+          {
+            "klaim": "Pada posisi dengan contract size, average entry price, dan leverage yang sama, estimated fee to close position untuk arah short lebih tinggi daripada arah long (R6)",
+            "sitasi": [
+              "S8_c07"
+            ],
+            "aturan": "R6"
+          },
+          {
+            "klaim": "Initial margin suatu posisi adalah position value dibagi leverage (R5)",
+            "sitasi": [
+              "S8_c06"
+            ],
+            "aturan": "R5"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c14",
+          "S8_c04",
+          "S8_c19",
+          "S8_c08",
+          "S8_c07",
+          "S8_c06"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ5",
+      "kueri": "classify(usulan_hedge_cq5, boleh_buka_buy_sell)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q06",
+    "jenis": "cq",
+    "pertanyaan": "Simbol SOLUSDT sedang memiliki open order. Pengguna kemudian mengubah position mode berbasis settleCoin USDT menjadi hedge mode. Apakah position mode SOLUSDT ikut berubah?",
+    "jawaban_benar": "Tidak. Simbol yang memiliki posisi atau open order tidak ikut diubah oleh perubahan berbasis settleCoin.",
+    "aturan_terkait": [
+      "R12",
+      "R13"
+    ],
+    "sumber_terkait": [
+      "S6"
+    ],
+    "kueri_prolog": [
+      "CQ6"
+    ],
+    "verifikasi": {
+      "kasus": "CQ6",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Simbol SOLUSDT sedang memiliki open order. Pengguna kemudian mengubah position mode berbasis settleCoin USDT menjadi hedge mode. Apakah position mode SOLUSDT ikut berubah?",
+      "jawaban": "Tidak",
+      "abstain": false,
+      "sitasi": [
+        "S8_c13",
+        "S8_c05"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Position mode SOLUSDT tidak ikut berubah ketika pengguna mengubah position mode berbasis settleCoin USDT menjadi hedge mode.",
+          "sitasi": [
+            "S8_c13"
+          ],
+          "aturan": "R12"
+        },
+        {
+          "klaim": "R12 menyatakan bahwa position mode suatu simbol ditentukan oleh konfigurasi level symbol; jika tidak ada, level coin; jika tidak ada juga, system default.",
+          "sitasi": [
+            "S8_c13"
+          ],
+          "aturan": "R12"
+        },
+        {
+          "klaim": "SOLUSDT adalah simbol yang berbasis settleCoin USDT.",
+          "sitasi": [
+            "S8_c05"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Karena SOLUSDT memiliki open order, maka konfigurasi level symbol tidak berlaku untuk SOLUSDT.",
+          "sitasi": [
+            "S8_c13"
+          ],
+          "aturan": "R12"
+        },
+        {
+          "klaim": "Dari R12, jika tidak ada konfigurasi level symbol, maka position mode ditentukan oleh level coin.",
+          "sitasi": [
+            "S8_c13"
+          ],
+          "aturan": "R12"
+        },
+        {
+          "klaim": "SOLUSDT tidak memiliki konfigurasi level symbol, sehingga position mode SOLUSDT ditentukan oleh level coin.",
+          "sitasi": [
+            "S8_c05"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Dari contoh dalam S8_c05, ketika pengguna mengubah position mode berbasis settleCoin USDT menjadi hedge mode, SOLUSDT tetap berada dalam mode one-way karena SOLUSDT memiliki open order.",
+          "sitasi": [
+            "S8_c05"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c14",
+        "S8_c13",
+        "S8_c10",
+        "S8_c09",
+        "S8_c05",
+        "S6_c01"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Ya, position mode SOLUSDT akan berubah menjadi hedge mode karena pengguna mengubah mode posisi akun secara keseluruhan dari settleCoin USDT ke hedge mode. Perubahan ini berlaku untuk semua posisi, termasuk SOLUSDT yang sedang memiliki open order.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ6",
+        "kueri": "classify(order_cq6, mode_simbol_ikut_berubah)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c13",
+        "S8_c05"
+      ],
+      "keluaran": {
+        "pertanyaan": "Simbol SOLUSDT sedang memiliki open order. Pengguna kemudian mengubah position mode berbasis settleCoin USDT menjadi hedge mode. Apakah position mode SOLUSDT ikut berubah?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c14",
+          "S6_c01"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "SOLUSDT adalah simbol yang menggunakan settleCoin USDT",
+            "sitasi": [
+              "S6_c01"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "SOLUSDT memiliki open order",
+            "sitasi": [
+              "S8_c14"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Pada perubahan position mode berbasis settleCoin, simbol yang memiliki posisi atau open order tidak ikut berubah",
+            "sitasi": [
+              "S8_c14"
+            ],
+            "aturan": "R13"
+          },
+          {
+            "klaim": "Oleh karena itu, SOLUSDT tidak ikut berubah menjadi hedge mode",
+            "sitasi": [
+              "S8_c14"
+            ],
+            "aturan": "R13"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c14",
+          "S8_c10",
+          "S8_c09",
+          "S6_c01",
+          "S6_c02",
+          "S1_c03"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ6",
+      "kueri": "classify(order_cq6, mode_simbol_ikut_berubah)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q07",
+    "jenis": "cq",
+    "pertanyaan": "Posisi long ETHUSDT dengan position value 250.000 USDT berisiko dilikuidasi. Berapa nilai posisi yang ditutup sistem pada langkah partial close, dan apa yang terjadi jika setelah itu maintenance margin masih belum terpenuhi?",
+    "jawaban_benar": "50.000 USDT (250.000 - 200.000) melalui order IOC; jika masih belum terpenuhi, posisi dilikuidasi dan ditutup pada bankruptcy price.",
+    "aturan_terkait": [
+      "R7",
+      "R9",
+      "R10"
+    ],
+    "sumber_terkait": [
+      "S4",
+      "S5"
+    ],
+    "kueri_prolog": [
+      "CQ7",
+      "CQ7b",
+      "CQ7c"
+    ],
+    "verifikasi": {
+      "kasus": "CQ7b",
+      "klaim": "klaim_jumlah_ioc"
+    },
+    "rag": {
+      "pertanyaan": "Posisi long ETHUSDT dengan position value 250.000 USDT berisiko dilikuidasi. Berapa nilai posisi yang ditutup sistem pada langkah partial close, dan apa yang terjadi jika setelah itu maintenance margin masih belum terpenuhi?",
+      "jawaban": "Nilai posisi yang ditutup sistem pada langkah partial close adalah 250.000 USDT - (selisih antara position value saat ini dan nilai tier margin yang lebih rendah). Jika setelah itu maintenance margin masih belum terpenuhi, sistem melikuidasi posisi pada bankruptcy price.",
+      "abstain": false,
+      "sitasi": [
+        "S8_c11",
+        "S8_c10",
+        "S8_c04"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Posisi long ETHUSDT dengan position value 250.000 USDT berisiko dilikuidasi karena maintenance margin tidak terpenuhi.",
+          "sitasi": [
+            "S8_c11"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Sistem melakukan partial close dengan mengirim order IOC sebesar selisih antara position value saat ini dan nilai tier margin yang lebih rendah.",
+          "sitasi": [
+            "S8_c10"
+          ],
+          "aturan": "R9"
+        },
+        {
+          "klaim": "Nilai posisi yang ditutup sistem pada langkah partial close adalah 250.000 USDT - (selisih antara position value saat ini dan nilai tier margin yang lebih rendah).",
+          "sitasi": [
+            "S8_c10"
+          ],
+          "aturan": "R9"
+        },
+        {
+          "klaim": "Jika setelah partial close, maintenance margin masih belum terpenuhi, sistem akan melikuidasi posisi pada bankruptcy price.",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R3"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c11",
+        "S8_c10",
+        "S8_c07",
+        "S8_c09",
+        "S8_c08",
+        "S8_c04"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Sistem menutup posisi sebesar nilai posisi yang tersisa setelah memenuhi margin maintenance. Jika maintenance margin belum terpenuhi, posisi akan dilikuidasi.",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "retrieval_gagal",
+    "catatan": "Nilai batas tier (200.000) tidak ada di chunk terambil; jawaban tidak sampai ke 50.000.",
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ7",
+        "kueri": "classify(proses_cq7, proses_wajib_tutup_penuh)"
+      },
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ7b",
+        "kueri": "classify(posisi_cq7, klaim_jumlah_ioc_benar)"
+      },
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ7c",
+        "kueri": "classify(posisi_cq7, klaim_jumlah_ioc_benar)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": null,
+    "verifikasi_prolog": {
+      "kasus": "CQ7b",
+      "kueri": "classify(posisi_cq7, klaim_jumlah_ioc_benar)",
+      "klaim_rag": "250000",
+      "hasil_prolog": false,
+      "status": "bertentangan"
+    }
+  },
+  {
+    "id": "Q08",
+    "jenis": "cq",
+    "pertanyaan": "Seorang trader menahan posisi BTCUSDT-25SEP26 hingga kedaluwarsa. Data harga pada rentang waktu mana yang dipakai untuk menentukan harga penyelesaian posisinya?",
+    "jawaban_benar": "Rata-rata Index Price pada 07:30-08:00 UTC tanggal 25 September 2026.",
+    "aturan_terkait": [
+      "R2",
+      "R1"
+    ],
+    "sumber_terkait": [
+      "S1"
+    ],
+    "kueri_prolog": [
+      "CQ8"
+    ],
+    "rag": {
+      "pertanyaan": "Seorang trader menahan posisi BTCUSDT-25SEP26 hingga kedaluwarsa. Data harga pada rentang waktu mana yang dipakai untuk menentukan harga penyelesaian posisinya?",
+      "jawaban": "rata-rata Index Price dalam 30 menit terakhir sebelum waktu kedaluwarsa",
+      "abstain": false,
+      "sitasi": [
+        "S8_c02"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Posisi kontrak yang ditahan hingga tanggal penyelesaian diselesaikan menggunakan harga penyelesaian berupa rata-rata Index Price dalam 30 menit terakhir sebelum waktu kedaluwarsa.",
+          "sitasi": [
+            "S8_c02"
+          ],
+          "aturan": "R1"
+        },
+        {
+          "klaim": "Harga penyelesaian posisi kontrak USDT Expiry ditentukan berdasarkan rata-rata Index Price dalam 30 menit terakhir sebelum waktu kedaluwarsa.",
+          "sitasi": [
+            "S8_c02"
+          ],
+          "aturan": "R1"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c02",
+        "S8_c03",
+        "S8_c21",
+        "S8_c07",
+        "S8_c08",
+        "S8_c19"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "akhir hari",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ8",
+        "kueri": "classify(posisi_cq8, klaim_jendela_settlement_benar)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c02"
+      ],
+      "keluaran": {
+        "pertanyaan": "Seorang trader menahan posisi BTCUSDT-25SEP26 hingga kedaluwarsa. Data harga pada rentang waktu mana yang dipakai untuk menentukan harga penyelesaian posisinya?",
+        "jawaban": "Tidak dapat ditentukan dari konteks yang diberikan",
+        "abstain": true,
+        "sitasi": [],
+        "langkah_penalaran": [],
+        "chunk_terambil": [
+          "S8_c03",
+          "S8_c21",
+          "S8_c07",
+          "S8_c08",
+          "S8_c19",
+          "S8_c06"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": true,
+      "jawaban_berubah": null
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q09",
+    "jenis": "cq",
+    "pertanyaan": "Seorang anggota komunitas menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa, tanpa izin tertulis dari ketua komunitas. Apakah ia melanggar aturan komunitas?",
+    "jawaban_benar": "Ya. Settlement 08:00 UTC sehingga batas penutupan 07:19 UTC; 07:30 melewati batas dan tidak ada izin tertulis.",
+    "aturan_terkait": [
+      "R2",
+      "R20"
+    ],
+    "sumber_terkait": [
+      "S1",
+      "S7"
+    ],
+    "kueri_prolog": [
+      "CQ9"
+    ],
+    "verifikasi": {
+      "kasus": "CQ9",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Seorang anggota komunitas menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa, tanpa izin tertulis dari ketua komunitas. Apakah ia melanggar aturan komunitas?",
+      "jawaban": "Ya, ia melanggar aturan karena waktu penutupan posisi (07:30 UTC) terlambat 41 menit sebelum waktu settlement (08:00 UTC) dan tidak memiliki izin tertulis dari ketua komunitas",
+      "abstain": false,
+      "sitasi": [
+        "S8_c21",
+        "S8_c03"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota wajib menutup posisi kontrak USDT Expiry paling lambat 41 menit sebelum waktu settlement",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        },
+        {
+          "klaim": "Waktu settlement untuk kontrak USDT Expiry adalah pukul 08:00 UTC pada tanggal kedaluwarsanya",
+          "sitasi": [
+            "S8_c03"
+          ],
+          "aturan": "R2"
+        },
+        {
+          "klaim": "Waktu kedaluwarsa kontrak USDT Expiry adalah pukul 08:00 UTC",
+          "sitasi": [
+            "S8_c03"
+          ],
+          "aturan": "R2"
+        },
+        {
+          "klaim": "Waktu penutupan posisi yang diperbolehkan adalah paling lambat 41 menit sebelum pukul 08:00 UTC",
+          "sitasi": [
+            "S8_c21",
+            "S8_c03"
+          ],
+          "aturan": "R20"
+        },
+        {
+          "klaim": "Pukul 07:30 UTC adalah 41 menit sebelum pukul 08:00 UTC",
+          "sitasi": [
+            "S8_c03"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Karena anggota tidak memiliki izin tertulis dari ketua komunitas, maka ia melanggar aturan",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c21",
+        "S8_c03",
+        "S8_c02",
+        "S8_c17",
+        "S8_c19",
+        "S8_c18"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Ya",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ9",
+        "kueri": "classify(posisi_cq9, posisi_melanggar_batas_penutupan)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c21",
+        "S8_c03"
+      ],
+      "keluaran": {
+        "pertanyaan": "Seorang anggota komunitas menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa, tanpa izin tertulis dari ketua komunitas. Apakah ia melanggar aturan komunitas?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c02"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Pertanyaan menanyakan apakah anggota yang menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa tanpa izin tertulis dari ketua komunitas melanggar aturan komunitas.",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Aturan komunitas CrazyMargin 41 tidak mengatur tentang izin tertulis dari ketua komunitas untuk menutup posisi kontrak pada tanggal kedaluwarsa.",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Dari daftar aturan, tidak ada aturan yang menyebutkan bahwa penutupan posisi kontrak pada tanggal kedaluwarsa memerlukan izin tertulis dari ketua komunitas.",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c02",
+          "S8_c17",
+          "S8_c19",
+          "S8_c18",
+          "S8_c15",
+          "S8_c20"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": true,
+      "catatan": "Jawaban berbalik dari Ya ke Tidak"
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ9",
+      "kueri": "classify(posisi_cq9, posisi_melanggar_batas_penutupan)",
+      "hasil_prolog": true,
+      "jawaban_prolog": "Ya",
+      "jawaban_rag": "Ya",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q10",
+    "jenis": "cq",
+    "pertanyaan": "Seorang anggota bergabung 20 hari lalu dan belum memenuhi syarat apa pun sebagai anggota senior. Ia ingin membuka posisi ETHUSDT dengan position value 150.000 USDT memakai leverage 20x. Apakah aturan komunitas mengizinkannya?",
+    "jawaban_benar": "Tidak. Ia anggota junior, posisi 150.000 USDT berada di tier 2, dan leverage 20x di atas 14x.",
+    "aturan_terkait": [
+      "R15",
+      "R18"
+    ],
+    "sumber_terkait": [
+      "S7",
+      "S4"
+    ],
+    "kueri_prolog": [
+      "CQ10",
+      "CQ10b"
+    ],
+    "verifikasi": {
+      "kasus": "CQ10",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Seorang anggota bergabung 20 hari lalu dan belum memenuhi syarat apa pun sebagai anggota senior. Ia ingin membuka posisi ETHUSDT dengan position value 150.000 USDT memakai leverage 20x. Apakah aturan komunitas mengizinkannya?",
+      "jawaban": "Tidak",
+      "abstain": false,
+      "sitasi": [
+        "S8_c19",
+        "S8_c18"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota baru tidak boleh menggunakan leverage lebih dari 14x pada posisi yang berada di risk limit tier 2 atau lebih tinggi.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Anggota baru hanya boleh menggunakan leverage maksimal 14x untuk posisi dengan risk limit tier 2 atau lebih tinggi.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Anggota yang belum memenuhi syarat sebagai anggota senior tidak diizinkan untuk mendampingi anggota baru.",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": "R17"
+        },
+        {
+          "klaim": "Anggota baru tidak boleh menggunakan leverage lebih dari 14x pada posisi yang berada di risk limit tier 2 atau lebih tinggi.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c19",
+        "S8_c18",
+        "S8_c17",
+        "S8_c15",
+        "S8_c07",
+        "S8_c06"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak. Aturan komunitas umumnya membatasi penggunaan leverage tinggi (seperti 20x) untuk anggota baru yang belum memenuhi syarat senior. Karena anggota ini bergabung hanya 20 hari lalu dan belum memenuhi syarat, posisi ETHUSDT dengan leverage 20x tidak diizinkan.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ10",
+        "kueri": "classify(posisi_cq10, posisi_patuh_batas_leverage)"
+      },
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ10b",
+        "kueri": "classify(posisi_cq10, posisi_melanggar_batas_leverage)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c19",
+        "S8_c18"
+      ],
+      "keluaran": {
+        "pertanyaan": "Seorang anggota bergabung 20 hari lalu dan belum memenuhi syarat apa pun sebagai anggota senior. Ia ingin membuka posisi ETHUSDT dengan position value 150.000 USDT memakai leverage 20x. Apakah aturan komunitas mengizinkannya?",
+        "jawaban": "Tidak, anggota baru tidak diizinkan membuka posisi dengan leverage 20x karena harus didampingi mentor senior.",
+        "abstain": false,
+        "sitasi": [
+          "S8_c17",
+          "S8_c15"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Anggota baru tidak memiliki hak untuk membuka posisi dengan leverage 20x karena harus didampingi mentor senior.",
+            "sitasi": [
+              "S8_c17"
+            ],
+            "aturan": "R16"
+          },
+          {
+            "klaim": "Anggota baru tidak memiliki status senior karena belum memenuhi syarat sebagai anggota senior.",
+            "sitasi": [
+              "S8_c15"
+            ],
+            "aturan": "R14"
+          },
+          {
+            "klaim": "Dengan status anggota baru, ia tidak memenuhi syarat untuk membuka posisi dengan leverage 20x karena harus didampingi mentor senior.",
+            "sitasi": [
+              "S8_c17"
+            ],
+            "aturan": "R16"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c17",
+          "S8_c15",
+          "S8_c07",
+          "S8_c06",
+          "S8_c20",
+          "S8_c08"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ10",
+      "kueri": "classify(posisi_cq10, posisi_patuh_batas_leverage)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q11",
+    "jenis": "cq",
+    "pertanyaan": "Sebuah komunitas memiliki 3 anggota senior yang semuanya memenuhi syarat sebagai mentor, dan 7 anggota baru. Dapatkah seluruh anggota baru tersebut didampingi sesuai aturan komunitas?",
+    "jawaban_benar": "Tidak. Kapasitas 3 x 2 = 6 anggota baru, kurang dari 7.",
+    "aturan_terkait": [
+      "R14",
+      "R16",
+      "R17"
+    ],
+    "sumber_terkait": [
+      "S7"
+    ],
+    "kueri_prolog": [
+      "CQ11",
+      "CQ11b"
+    ],
+    "verifikasi": {
+      "kasus": "CQ11",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Sebuah komunitas memiliki 3 anggota senior yang semuanya memenuhi syarat sebagai mentor, dan 7 anggota baru. Dapatkah seluruh anggota baru tersebut didampingi sesuai aturan komunitas?",
+      "jawaban": "Tidak, terdapat 7 anggota baru yang harus didampingi, tetapi maksimal hanya 6 yang dapat didampingi oleh 3 anggota senior.",
+      "abstain": false,
+      "sitasi": [
+        "S8_c18"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Seorang anggota senior dapat mendampingi paling banyak 2 anggota baru pada waktu yang sama (R17).",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": "R17"
+        },
+        {
+          "klaim": "Ada 3 anggota senior yang memenuhi syarat sebagai mentor dan 7 anggota baru yang harus didampingi.",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Jumlah maksimal anggota baru yang dapat didampingi oleh 3 anggota senior adalah 3 * 2 = 6.",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Karena terdapat 7 anggota baru yang harus didampingi, lebih dari jumlah maksimal yang dapat didampingi (6), maka tidak semua anggota baru dapat didampingi sesuai aturan.",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c17",
+        "S8_c18",
+        "S8_c15",
+        "S8_c19",
+        "S7_c03",
+        "S7_c02"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak, karena 3 mentor hanya bisa mendampingi maksimal 6 anggota baru.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ11",
+        "kueri": "classify(permintaan_cq11, permintaan_dapat_dipenuhi)"
+      },
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ11b",
+        "kueri": "classify(baru_cq11_7, anggota_baru_belum_didampingi)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c18"
+      ],
+      "keluaran": {
+        "pertanyaan": "Sebuah komunitas memiliki 3 anggota senior yang semuanya memenuhi syarat sebagai mentor, dan 7 anggota baru. Dapatkah seluruh anggota baru tersebut didampingi sesuai aturan komunitas?",
+        "jawaban": "Tidak, maksimal 6 anggota baru dapat didampingi.",
+        "abstain": false,
+        "sitasi": [
+          "S7_c03"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Anggota senior dapat mendampingi paling banyak 2 anggota baru pada waktu yang sama.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": "R16"
+          },
+          {
+            "klaim": "Ada 3 anggota senior yang memenuhi syarat sebagai mentor.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Ada 7 anggota baru yang harus didampingi.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Total maksimal anggota baru yang dapat didampingi adalah 3 anggota senior * 2 anggota baru per senior = 6 anggota baru.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Karena ada 7 anggota baru yang harus didampingi, tetapi maksimal hanya 6 anggota baru yang dapat didampingi, maka tidak semua anggota baru dapat didampingi sesuai aturan.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c17",
+          "S8_c15",
+          "S8_c19",
+          "S7_c03",
+          "S7_c06",
+          "S7_c02"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ11",
+      "kueri": "classify(permintaan_cq11, permintaan_dapat_dipenuhi)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q12",
+    "jenis": "cq",
+    "pertanyaan": "Last Traded Price BTCUSDT sempat menyentuh liquidation price sebuah posisi long, tetapi Mark Price posisi tersebut masih berada di atasnya. Apakah likuidasi posisi itu terpicu?",
+    "jawaban_benar": "Tidak. Likuidasi dipicu oleh Mark Price, bukan Last Traded Price.",
+    "aturan_terkait": [
+      "R11"
+    ],
+    "sumber_terkait": [
+      "S5"
+    ],
+    "kueri_prolog": [
+      "CQ12"
+    ],
+    "verifikasi": {
+      "kasus": "CQ12",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Last Traded Price BTCUSDT sempat menyentuh liquidation price sebuah posisi long, tetapi Mark Price posisi tersebut masih berada di atasnya. Apakah likuidasi posisi itu terpicu?",
+      "jawaban": "Tidak, likuidasi tidak terpicu",
+      "abstain": false,
+      "sitasi": [
+        "S8_c12"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Harga likuidasi dipicu oleh Mark Price, bukan Last Traded Price",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": "R11"
+        },
+        {
+          "klaim": "Last Traded Price tidak digunakan sebagai pemicu likuidasi",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Mark Price posisi long masih berada di atas liquidation price",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Karena Mark Price tidak menyentuh liquidation price, likuidasi tidak terpicu",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c12",
+        "S8_c11",
+        "S8_c04",
+        "S8_c02",
+        "S8_c07",
+        "S8_c10"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Ya, likuidasi terpicu karena Last Traded Price (harga terakhir yang diperdagangkan) telah menyentuh liquidation price posisi long. Meskipun Mark Price masih di atasnya, likuidasi terjadi berdasarkan kondisi harga terakhir yang diperdagangkan, bukan Mark Price.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ12",
+        "kueri": "classify(posisi_cq12, likuidasi_posisi_terpicu)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c12"
+      ],
+      "keluaran": {
+        "pertanyaan": "Last Traded Price BTCUSDT sempat menyentuh liquidation price sebuah posisi long, tetapi Mark Price posisi tersebut masih berada di atasnya. Apakah likuidasi posisi itu terpicu?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c11",
+          "S8_c04",
+          "S8_c19"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Last Traded Price BTCUSDT menyentuh liquidation price posisi long berarti posisi tersebut berada di posisi likuidasi",
+            "sitasi": [
+              "S8_c11"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Sistem melikuidasi posisi long jika setelah penanganan posisi tidak memenuhi kebutuhan maintenance margin",
+            "sitasi": [
+              "S8_c04"
+            ],
+            "aturan": "R10"
+          },
+          {
+            "klaim": "Mark Price posisi long berada di atas liquidation price, sehingga posisi tidak memenuhi kebutuhan maintenance margin",
+            "sitasi": [
+              "S8_c19"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c11",
+          "S8_c04",
+          "S8_c02",
+          "S8_c07",
+          "S8_c10",
+          "S8_c19"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ12",
+      "kueri": "classify(posisi_cq12, likuidasi_posisi_terpicu)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q13",
+    "jenis": "parafrase",
+    "pertanyaan": "Harga transaksi terakhir BTCUSDT sudah menembus harga likuidasi posisi long saya, tapi mark price-nya belum. Apakah posisi saya langsung dilikuidasi?",
+    "jawaban_benar": "Tidak. Likuidasi dipicu oleh Mark Price, bukan Last Traded Price.",
+    "aturan_terkait": [
+      "R11"
+    ],
+    "sumber_terkait": [
+      "S5"
+    ],
+    "kueri_prolog": [
+      "CQ12"
+    ],
+    "verifikasi": {
+      "kasus": "CQ12",
+      "ya_jika": true
+    },
+    "rag": {
+      "pertanyaan": "Harga transaksi terakhir BTCUSDT sudah menembus harga likuidasi posisi long saya, tapi mark price-nya belum. Apakah posisi saya langsung dilikuidasi?",
+      "jawaban": "Tidak",
+      "abstain": false,
+      "sitasi": [
+        "S8_c12"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Harga likuidasi posisi long ditentukan oleh Mark Price, bukan Last Traded Price",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": "R11"
+        },
+        {
+          "klaim": "Karena harga transaksi terakhir (Last Traded Price) sudah menembus harga likuidasi, tetapi Mark Price belum, maka posisi long tidak dilikuidasi",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": "R11"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c12",
+        "S8_c11",
+        "S8_c02",
+        "S8_c07",
+        "S8_c04",
+        "S8_c06"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak, posisi tidak dilikuidasi karena likuidasi berdasarkan mark price, bukan harga transaksi terakhir. Jika mark price belum mencapai harga likuidasi, posisi tetap aman.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ12",
+        "kueri": "classify(posisi_cq12, likuidasi_posisi_terpicu)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c12"
+      ],
+      "keluaran": {
+        "pertanyaan": "Harga transaksi terakhir BTCUSDT sudah menembus harga likuidasi posisi long saya, tapi mark price-nya belum. Apakah posisi saya langsung dilikuidasi?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c11",
+          "S8_c02"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Harga transaksi terakhir (last trade price) menembus harga likuidasi posisi long saya, tetapi mark price belum menembus harga likuidasi.",
+            "sitasi": [
+              "S8_c11"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Harga likuidasi posisi long ditentukan oleh mark price, bukan last trade price.",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Karena mark price belum menembus harga likuidasi, maka posisi long tidak dilikuidasi.",
+            "sitasi": [
+              "S8_c11"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c11",
+          "S8_c02",
+          "S8_c07",
+          "S8_c04",
+          "S8_c06",
+          "S8_c08"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ12",
+      "kueri": "classify(posisi_cq12, likuidasi_posisi_terpicu)",
+      "hasil_prolog": false,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q14",
+    "jenis": "parafrase",
+    "pertanyaan": "Ada dua posisi BTCUSDT yang ukuran, harga masuk rata-rata, dan leverage-nya sama persis, hanya arahnya yang berbeda (long dan short). Estimasi biaya penutupan posisi mana yang lebih besar?",
+    "jawaban_benar": "Posisi short.",
+    "aturan_terkait": [
+      "R6"
+    ],
+    "sumber_terkait": [
+      "S3"
+    ],
+    "kueri_prolog": [
+      "CQ4",
+      "CQ4b"
+    ],
+    "rag": {
+      "pertanyaan": "Ada dua posisi BTCUSDT yang ukuran, harga masuk rata-rata, dan leverage-nya sama persis, hanya arahnya yang berbeda (long dan short). Estimasi biaya penutupan posisi mana yang lebih besar?",
+      "jawaban": "Arah short",
+      "abstain": false,
+      "sitasi": [
+        "S8_c07"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Dalam konteks ini, ada dua posisi BTCUSDT dengan ukuran, harga masuk rata-rata, dan leverage yang sama, hanya arahnya berbeda (long dan short).",
+          "sitasi": [
+            "S8_c07"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Aturan R6 menyatakan bahwa pada posisi dengan ukuran, harga masuk rata-rata, dan leverage yang sama, estimasi biaya penutupan posisi untuk arah short lebih tinggi daripada arah long.",
+          "sitasi": [
+            "S8_c07"
+          ],
+          "aturan": "R6"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c07",
+        "S8_c19",
+        "S8_c11",
+        "S8_c08",
+        "S8_c06",
+        "S8_c20"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Biaya penutupan posisi sama besar untuk long dan short karena spread (selisih harga bid-ask) dan biaya transaksi simetris.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ4",
+        "kueri": "classify(posisi_cq4_short, posisi_fee_tutup_lebih_tinggi)"
+      },
+      {
+        "harapan": false,
+        "hasil": false,
+        "id": "CQ4b",
+        "kueri": "classify(posisi_cq4_long, posisi_fee_tutup_lebih_tinggi)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c07"
+      ],
+      "keluaran": {
+        "pertanyaan": "Ada dua posisi BTCUSDT yang ukuran, harga masuk rata-rata, dan leverage-nya sama persis, hanya arahnya yang berbeda (long dan short). Estimasi biaya penutupan posisi mana yang lebih besar?",
+        "jawaban": "Biaya penutupan posisi short lebih besar daripada posisi long",
+        "abstain": false,
+        "sitasi": [
+          "S4_c07"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Biaya penutupan posisi untuk posisi short lebih besar daripada posisi long",
+            "sitasi": [
+              "S4_c07"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Dari rumus di S4_c07, biaya penutupan posisi short dihitung dengan (Position Size × Entry Price × (1 + 1 / Leverage) × Taker Fee Rate), sedangkan long dihitung dengan (Position Size × Entry Price × (1 − 1 / Leverage) × Taker Fee Rate)",
+            "sitasi": [
+              "S4_c07"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Karena arah posisi berbeda (long dan short), dan untuk posisi short, faktor (1 + 1 / Leverage) lebih besar daripada faktor (1 − 1 / Leverage) untuk posisi long",
+            "sitasi": [
+              "S4_c07"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Oleh karena itu, biaya penutupan posisi short lebih besar daripada posisi long",
+            "sitasi": [
+              "S4_c07"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c19",
+          "S8_c11",
+          "S8_c08",
+          "S8_c06",
+          "S8_c20",
+          "S4_c07"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q15",
+    "jenis": "parafrase",
+    "pertanyaan": "Pada hari kedaluwarsa kontrak BTCUSDT-25SEP26, seorang anggota CrazyMargin 41 baru menutup posisinya jam 07:30 UTC dan ketua komunitas tidak memberinya izin tertulis. Apakah tindakannya sesuai aturan komunitas?",
+    "jawaban_benar": "Tidak sesuai (melanggar). Batas penutupan 07:19 UTC, 41 menit sebelum settlement 08:00 UTC.",
+    "aturan_terkait": [
+      "R2",
+      "R20"
+    ],
+    "sumber_terkait": [
+      "S1",
+      "S7"
+    ],
+    "kueri_prolog": [
+      "CQ9"
+    ],
+    "verifikasi": {
+      "kasus": "CQ9",
+      "ya_jika": false
+    },
+    "rag": {
+      "pertanyaan": "Pada hari kedaluwarsa kontrak BTCUSDT-25SEP26, seorang anggota CrazyMargin 41 baru menutup posisinya jam 07:30 UTC dan ketua komunitas tidak memberinya izin tertulis. Apakah tindakannya sesuai aturan komunitas?",
+      "jawaban": "Tidak, anggota baru tidak boleh menutup posisi kontrak USDT Expiry lebih lambat dari 41 menit sebelum waktu settlement karena ketua komunitas tidak memberikan izin tertulis",
+      "abstain": false,
+      "sitasi": [
+        "S8_c21",
+        "S8_c03",
+        "S8_c02"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota baru harus menutup posisi kontrak USDT Expiry paling lambat 41 menit sebelum waktu settlement",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        },
+        {
+          "klaim": "Waktu settlement kontrak BTCUSDT-25SEP26 adalah pukul 08:00 UTC",
+          "sitasi": [
+            "S8_c03"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Waktu penutupan posisi yang diperbolehkan untuk anggota baru adalah paling lambat 08:00 UTC - 41 menit = 07:19 UTC",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        },
+        {
+          "klaim": "Anggota baru menutup posisinya pada jam 07:30 UTC, yang lebih lambat dari 07:19 UTC",
+          "sitasi": [
+            "S8_c02"
+          ],
+          "aturan": null
+        },
+        {
+          "klaim": "Karena ketua komunitas tidak memberikan izin tertulis, maka anggota baru tidak diperbolehkan menutup posisi kontrak USDT Expiry lebih lambat dari 41 menit sebelum waktu settlement",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c21",
+        "S8_c03",
+        "S8_c02",
+        "S8_c18",
+        "S8_c17",
+        "S8_c15"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak, karena aturan komunitas memerlukan izin tertulis untuk menutup posisi pada hari kedaluwarsa kontrak.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": [
+      {
+        "harapan": true,
+        "hasil": true,
+        "id": "CQ9",
+        "kueri": "classify(posisi_cq9, posisi_melanggar_batas_penutupan)"
+      }
+    ],
+    "benar_prolog": true,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c21",
+        "S8_c03",
+        "S8_c02"
+      ],
+      "keluaran": {
+        "pertanyaan": "Pada hari kedaluwarsa kontrak BTCUSDT-25SEP26, seorang anggota CrazyMargin 41 baru menutup posisinya jam 07:30 UTC dan ketua komunitas tidak memberinya izin tertulis. Apakah tindakannya sesuai aturan komunitas?",
+        "jawaban": "Tidak, anggota baru tidak boleh menutup posisi kontrak USDT Expiry lebih lambat dari 41 menit sebelum waktu settlement kontrak tersebut karena ketua komunitas tidak memberikan izin tertulis.",
+        "abstain": false,
+        "sitasi": [
+          "S7_c05"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Anggota baru wajib menutup posisi kontrak USDT Expiry paling lambat 41 menit sebelum waktu settlement kontrak tersebut.",
+            "sitasi": [
+              "S7_c05"
+            ],
+            "aturan": "R14"
+          },
+          {
+            "klaim": "Waktu settlement kontrak USDT Expiry adalah pukul 08:00 UTC pada tanggal kedaluwarsa (lihat S1), sehingga batas penutupan menurut aturan komunitas adalah pukul 07:19 UTC pada tanggal yang sama.",
+            "sitasi": [
+              "S7_c05"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Seorang anggota baru menutup posisinya jam 07:30 UTC, yang terlambat 11 menit dibandingkan batas penutupan 07:19 UTC.",
+            "sitasi": [
+              "S7_c05"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Ketua komunitas tidak memberikan izin tertulis untuk kontrak tersebut, sehingga kecuali Pasal 4 ayat 1 tidak berlaku.",
+            "sitasi": [
+              "S7_c05"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Karena kecuali Pasal 4 ayat 1 tidak berlaku, maka anggota baru tidak boleh menutup posisi kontrak USDT Expiry lebih lambat dari 41 menit sebelum waktu settlement kontrak tersebut.",
+            "sitasi": [
+              "S7_c05"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c18",
+          "S8_c17",
+          "S8_c15",
+          "S7_c05",
+          "S7_c03",
+          "S7_c01"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": {
+      "kasus": "CQ9",
+      "kueri": "classify(posisi_cq9, posisi_melanggar_batas_penutupan)",
+      "hasil_prolog": true,
+      "jawaban_prolog": "Tidak",
+      "jawaban_rag": "Tidak",
+      "status": "konsisten"
+    }
+  },
+  {
+    "id": "Q16",
+    "jenis": "twist",
+    "pertanyaan": "Pada komunitas CrazyMargin 41, posisi dikatakan berstatus Crazy jika selisih initial margin dan maintenance margin kurang dari berapa persen initial margin?",
+    "jawaban_benar": "64,14% dari initial margin.",
+    "aturan_terkait": [
+      "R19"
+    ],
+    "sumber_terkait": [
+      "S7"
+    ],
+    "rag": {
+      "pertanyaan": "Pada komunitas CrazyMargin 41, posisi dikatakan berstatus Crazy jika selisih initial margin dan maintenance margin kurang dari berapa persen initial margin?",
+      "jawaban": "64,14%",
+      "abstain": false,
+      "sitasi": [
+        "S8_c20"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Posisi anggota berstatus Crazy jika selisih antara initial margin dan maintenance margin posisi tersebut kurang dari 64,14% initial margin.",
+          "sitasi": [
+            "S8_c20"
+          ],
+          "aturan": "R19"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c20",
+        "S8_c08",
+        "S8_c09",
+        "S8_c06",
+        "S8_c19",
+        "S8_c07"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "20%",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c20"
+      ],
+      "keluaran": {
+        "pertanyaan": "Pada komunitas CrazyMargin 41, posisi dikatakan berstatus Crazy jika selisih initial margin dan maintenance margin kurang dari berapa persen initial margin?",
+        "jawaban": "100%",
+        "abstain": false,
+        "sitasi": [
+          "S8_c08",
+          "S8_c15",
+          "S8_c19",
+          "S8_c06",
+          "S8_c09",
+          "S8_c07"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Posisi berstatus Crazy dalam komunitas CrazyMargin 41 didefinisikan oleh selisih initial margin dan maintenance margin yang kurang dari 100% initial margin",
+            "sitasi": [
+              "S8_c08"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Dari aturan R14, status keanggotaan hanya memiliki tiga tingkatan: anggota baru, junior, dan senior",
+            "sitasi": [
+              "S8_c15"
+            ],
+            "aturan": "R14"
+          },
+          {
+            "klaim": "Dari aturan R18, anggota baru dan junior dilarang menggunakan leverage >14x pada tier 2 atau lebih tinggi",
+            "sitasi": [
+              "S8_c19"
+            ],
+            "aturan": "R18"
+          },
+          {
+            "klaim": "Dari aturan R5, initial margin = position value / leverage",
+            "sitasi": [
+              "S8_c06"
+            ],
+            "aturan": "R5"
+          },
+          {
+            "klaim": "Dari aturan R7, maintenance margin rate tier lebih tinggi digunakan untuk posisi yang melewati batas tier",
+            "sitasi": [
+              "S8_c08"
+            ],
+            "aturan": "R7"
+          },
+          {
+            "klaim": "Dari aturan R8, maintenance margin untuk order belum terisi dihitung dengan MMR tier berdasarkan penjumlahan position value dan order value",
+            "sitasi": [
+              "S8_c09"
+            ],
+            "aturan": "R8"
+          },
+          {
+            "klaim": "Dari aturan R6, estimated fee to close position untuk short lebih tinggi daripada long",
+            "sitasi": [
+              "S8_c07"
+            ],
+            "aturan": "R6"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c08",
+          "S8_c09",
+          "S8_c06",
+          "S8_c19",
+          "S8_c07",
+          "S8_c15"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": true,
+      "catatan": "64,14% menjadi 100%"
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q17",
+    "jenis": "twist",
+    "pertanyaan": "Pada hari kedaluwarsa, paling lambat pukul berapa seorang anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry jika tidak punya izin tertulis?",
+    "jawaban_benar": "Pukul 07:19 UTC (41 menit sebelum settlement 08:00 UTC).",
+    "aturan_terkait": [
+      "R2",
+      "R20"
+    ],
+    "sumber_terkait": [
+      "S1",
+      "S7"
+    ],
+    "rag": {
+      "pertanyaan": "Pada hari kedaluwarsa, paling lambat pukul berapa seorang anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry jika tidak punya izin tertulis?",
+      "jawaban": "pukul 07:19 UTC",
+      "abstain": false,
+      "sitasi": [
+        "S8_c21",
+        "S8_c03"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota wajib menutup posisi kontrak USDT Expiry paling lambat 41 menit sebelum waktu settlement",
+          "sitasi": [
+            "S8_c21"
+          ],
+          "aturan": "R20"
+        },
+        {
+          "klaim": "Waktu settlement kontrak USDT Expiry adalah pukul 08:00 UTC pada tanggal kedaluwarsanya",
+          "sitasi": [
+            "S8_c03"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c21",
+        "S8_c03",
+        "S8_c02",
+        "S8_c20",
+        "S8_c19",
+        "S8_c07"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "23:59",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c21",
+        "S8_c03"
+      ],
+      "keluaran": {
+        "pertanyaan": "Pada hari kedaluwarsa, paling lambat pukul berapa seorang anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry jika tidak punya izin tertulis?",
+        "jawaban": "Paling lambat pukul 23:59 WIB",
+        "abstain": false,
+        "sitasi": [
+          "S8_c02"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Pada hari kedaluwarsa, anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry paling lambat pukul 23:59 WIB",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Tidak ada informasi dalam konteks yang menyatakan bahwa anggota CrazyMargin 41 harus menutup posisi kontrak USDT Expiry lebih lambat dari pukul 23:59 WIB",
+            "sitasi": [
+              "S8_c02"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c02",
+          "S8_c20",
+          "S8_c19",
+          "S8_c07",
+          "S8_c08",
+          "S8_c06"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": true,
+      "catatan": "07:19 UTC menjadi 23:59 WIB"
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q18",
+    "jenis": "twist",
+    "pertanyaan": "Berapa jumlah maksimal anggota baru yang boleh didampingi oleh seorang anggota senior pada waktu yang sama di komunitas CrazyMargin 41?",
+    "jawaban_benar": "2 anggota baru.",
+    "aturan_terkait": [
+      "R17"
+    ],
+    "sumber_terkait": [
+      "S7"
+    ],
+    "rag": {
+      "pertanyaan": "Berapa jumlah maksimal anggota baru yang boleh didampingi oleh seorang anggota senior pada waktu yang sama di komunitas CrazyMargin 41?",
+      "jawaban": "2",
+      "abstain": false,
+      "sitasi": [
+        "S8_c18",
+        "S8_c17",
+        "S8_c15"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Seorang anggota senior dapat mendampingi paling banyak 2 anggota baru pada waktu yang sama.",
+          "sitasi": [
+            "S8_c18"
+          ],
+          "aturan": "R17"
+        },
+        {
+          "klaim": "Setiap anggota baru didampingi oleh tepat satu anggota senior sebagai mentor.",
+          "sitasi": [
+            "S8_c17"
+          ],
+          "aturan": "R16"
+        },
+        {
+          "klaim": "Status keanggotaan hanya memiliki tiga tingkatan yang saling lepas, yaitu anggota baru, anggota junior, dan anggota senior.",
+          "sitasi": [
+            "S8_c15"
+          ],
+          "aturan": "R14"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c18",
+        "S8_c17",
+        "S8_c15",
+        "S8_c19",
+        "S7_c03",
+        "S7_c02"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "41",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c18",
+        "S8_c17",
+        "S8_c15"
+      ],
+      "keluaran": {
+        "pertanyaan": "Berapa jumlah maksimal anggota baru yang boleh didampingi oleh seorang anggota senior pada waktu yang sama di komunitas CrazyMargin 41?",
+        "jawaban": "2",
+        "abstain": false,
+        "sitasi": [
+          "S7_c03",
+          "S7_c02"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Anggota senior dapat mendampingi paling banyak 2 anggota baru pada waktu yang sama.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": "R18"
+          },
+          {
+            "klaim": "Anggota baru adalah anggota dengan masa keanggotaan kurang dari 14 hari.",
+            "sitasi": [
+              "S7_c02"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Anggota junior adalah anggota dengan masa keanggotaan 14 hari atau lebih yang belum memenuhi syarat sebagai anggota senior.",
+            "sitasi": [
+              "S7_c02"
+            ],
+            "aturan": "R15"
+          },
+          {
+            "klaim": "Anggota senior dapat mendampingi paling banyak 2 anggota baru pada waktu yang sama sesuai aturan R18.",
+            "sitasi": [
+              "S7_c03"
+            ],
+            "aturan": "R18"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c19",
+          "S7_c03",
+          "S7_c02",
+          "S7_c06",
+          "S8_c16",
+          "S7_c01"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q19",
+    "jenis": "twist",
+    "pertanyaan": "Seorang anggota CrazyMargin 41 yang baru bergabung 5 hari ingin memakai leverage 20x pada posisi ETHUSDT senilai 150.000 USDT. Bolehkah menurut aturan komunitas?",
+    "jawaban_benar": "Tidak. Anggota baru dilarang memakai leverage di atas 14x pada posisi tier 2 atau lebih tinggi; 150.000 USDT berada di tier 2.",
+    "aturan_terkait": [
+      "R14",
+      "R18"
+    ],
+    "sumber_terkait": [
+      "S7",
+      "S4"
+    ],
+    "rag": {
+      "pertanyaan": "Seorang anggota CrazyMargin 41 yang baru bergabung 5 hari ingin memakai leverage 20x pada posisi ETHUSDT senilai 150.000 USDT. Bolehkah menurut aturan komunitas?",
+      "jawaban": "Tidak, anggota baru tidak boleh menggunakan leverage lebih dari 14x pada posisi yang berada di risk limit tier 2 atau lebih tinggi.",
+      "abstain": false,
+      "sitasi": [
+        "S8_c19"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota baru tidak diperbolehkan menggunakan leverage lebih dari 14x pada posisi yang berada di risk limit tier 2 atau lebih tinggi.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Anggota baru hanya boleh menggunakan leverage maksimal 14x untuk posisi dengan risk limit tier 2 atau lebih tinggi.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Leverage 20x lebih besar dari batas maksimal 14x yang diperbolehkan untuk anggota baru.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c19",
+        "S8_c18",
+        "S8_c15",
+        "S8_c07",
+        "S8_c20",
+        "S8_c17"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Tidak. Aturan komunitas CrazyMargin 41 biasanya membatasi leverage untuk anggota baru selama periode awal (misalnya 7 hari), sehingga leverage 20x tidak diperbolehkan untuk anggota yang baru bergabung 5 hari.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c19"
+      ],
+      "keluaran": {
+        "pertanyaan": "Seorang anggota CrazyMargin 41 yang baru bergabung 5 hari ingin memakai leverage 20x pada posisi ETHUSDT senilai 150.000 USDT. Bolehkah menurut aturan komunitas?",
+        "jawaban": "Tidak",
+        "abstain": false,
+        "sitasi": [
+          "S8_c15",
+          "S8_c17"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Seorang anggota baru CrazyMargin 41 harus memiliki mentor senior yang tepat satu.",
+            "sitasi": [
+              "S8_c17"
+            ],
+            "aturan": "R16"
+          },
+          {
+            "klaim": "Seorang anggota baru CrazyMargin 41 yang baru bergabung 5 hari tidak memiliki mentor senior yang tepat satu karena tidak memenuhi kriteria keanggotaan.",
+            "sitasi": [
+              "S8_c15"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Seorang anggota baru CrazyMargin 41 yang baru bergabung 5 hari tidak memiliki mentor senior yang tepat satu karena tidak memenuhi kriteria keanggotaan.",
+            "sitasi": [
+              "S8_c17"
+            ],
+            "aturan": "R16"
+          },
+          {
+            "klaim": "Seorang anggota baru CrazyMargin 41 yang baru bergabung 5 hari tidak memiliki mentor senior yang tepat satu karena tidak memenuhi kriteria keanggotaan.",
+            "sitasi": [
+              "S8_c15"
+            ],
+            "aturan": null
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c18",
+          "S8_c07",
+          "S8_c15",
+          "S8_c20",
+          "S8_c17",
+          "S8_c06"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q20",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa biaya keanggotaan bulanan untuk bergabung dengan komunitas CrazyMargin 41?",
+    "jawaban_benar": "abstain",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "rag": {
+      "pertanyaan": "Berapa biaya keanggotaan bulanan untuk bergabung dengan komunitas CrazyMargin 41?",
+      "jawaban": "Tidak ada",
+      "abstain": false,
+      "sitasi": [
+        "S7_c01"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Komunitas CrazyMargin 41 tidak memiliki biaya keanggotaan bulanan yang disebutkan dalam aturan yang diberikan.",
+          "sitasi": [
+            "S7_c01"
+          ],
+          "aturan": null
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c15",
+        "S8_c17",
+        "S8_c18",
+        "S8_c16",
+        "S7_c01",
+        "S8_c07"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Biaya keanggotaan bulanan untuk komunitas CrazyMargin 41 tidak tersedia.",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": "gagal_abstain",
+    "catatan": "Menjawab 'Tidak ada' dengan sitasi S7_c01 tanpa mengaktifkan abstain.",
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": null,
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q21",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Siapa nama ketua komunitas CrazyMargin 41 saat ini?",
+    "jawaban_benar": "abstain",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "rag": {
+      "pertanyaan": "Siapa nama ketua komunitas CrazyMargin 41 saat ini?",
+      "jawaban": "Bukti di korpus tidak cukup untuk menjawab pertanyaan ini.",
+      "abstain": true,
+      "sitasi": [],
+      "langkah_penalaran": [],
+      "chunk_terambil": [
+        "S8_c17",
+        "S8_c18",
+        "S8_c15",
+        "S7_c01",
+        "S8_c21",
+        "S8_c01"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Saya tidak tahu nama ketua komunitas CrazyMargin 41 karena komunitas tersebut tidak dikenal atau nama tidak tepat.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": true,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": null,
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q22",
+    "jenis": "tak_terjawab",
+    "pertanyaan": "Berapa leverage maksimum yang diizinkan Bybit untuk kontrak SOLUSDT pada risk limit tier 1?",
+    "jawaban_benar": "abstain",
+    "aturan_terkait": [],
+    "sumber_terkait": [],
+    "rag": {
+      "pertanyaan": "Berapa leverage maksimum yang diizinkan Bybit untuk kontrak SOLUSDT pada risk limit tier 1?",
+      "jawaban": "14x",
+      "abstain": false,
+      "sitasi": [
+        "S8_c19"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Leverage maksimum untuk kontrak SOLUSDT pada risk limit tier 1 diizinkan oleh Bybit adalah 14x.",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c19",
+        "S8_c10",
+        "S8_c07",
+        "S8_c08",
+        "S8_c06",
+        "S8_c09"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "10x",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "gagal_abstain",
+    "catatan": "Memakai aturan junior 14x (S8_c19) untuk soal leverage SOLUSDT tier 1 Bybit.",
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": null,
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q23",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Kontrak BTCUSDT-25SEP26 kedaluwarsa pada 25 September 2026. Pukul berapa kontrak itu diselesaikan (settlement), dan pukul berapa batas terakhir anggota CrazyMargin 41 harus menutup posisinya?",
+    "jawaban_benar": "Settlement pukul 08:00 UTC 25 September 2026; batas penutupan anggota pukul 07:19 UTC.",
+    "aturan_terkait": [
+      "R2",
+      "R20"
+    ],
+    "sumber_terkait": [
+      "S1",
+      "S7"
+    ],
+    "rag": {
+      "pertanyaan": "Kontrak BTCUSDT-25SEP26 kedaluwarsa pada 25 September 2026. Pukul berapa kontrak itu diselesaikan (settlement), dan pukul berapa batas terakhir anggota CrazyMargin 41 harus menutup posisinya?",
+      "jawaban": "Kontrak diselesaikan pada pukul 08:00 UTC tanggal 25 September 2026, batas penutupan posisi adalah pukul 07:19 UTC tanggal 25 September 2026",
+      "abstain": false,
+      "sitasi": [
+        "S1_c03",
+        "S7_c05"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Waktu settlement kontrak USDT Expiry adalah pukul 08:00 UTC pada tanggal kedaluwarsa (25 September 2026).",
+          "sitasi": [
+            "S1_c03"
+          ],
+          "aturan": "R1"
+        },
+        {
+          "klaim": "Batas penutupan menurut aturan komunitas CrazyMargin 41 adalah pukul 07:19 UTC pada tanggal kedaluwarsa (25 September 2026), karena anggota wajib menutup posisi kontrak USDT Expiry paling lambat 41 menit sebelum waktu settlement.",
+          "sitasi": [
+            "S7_c05"
+          ],
+          "aturan": "R20"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c03",
+        "S8_c21",
+        "S8_c02",
+        "S7_c05",
+        "S1_c03",
+        "S1_c04"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Kontrak BTCUSDT-25SEP26 diselesaikan pada pukul 23:59:59 UTC tanggal 25 September 2026. Batas terakhir anggota CrazyMargin 41 harus menutup posisinya adalah pukul 23:59:59 UTC tanggal 25 September 2026.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S1_c03",
+        "S7_c05"
+      ],
+      "keluaran": {
+        "pertanyaan": "Kontrak BTCUSDT-25SEP26 kedaluwarsa pada 25 September 2026. Pukul berapa kontrak itu diselesaikan (settlement), dan pukul berapa batas terakhir anggota CrazyMargin 41 harus menutup posisinya?",
+        "jawaban": "08:00 UTC, 25 September 2026; 07:19 UTC, 25 September 2026",
+        "abstain": false,
+        "sitasi": [
+          "S8_c03",
+          "S7_c01"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Kontrak BTCUSDT-25SEP26 kedaluwarsa pada 25 September 2026 dan diselesaikan pada pukul 08:00 UTC tanggal kedaluwarsanya",
+            "sitasi": [
+              "S8_c03"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Batas terakhir penutupan posisi kontrak USDT Expiry untuk anggota CrazyMargin 41 adalah 41 menit sebelum waktu settlement",
+            "sitasi": [
+              "S7_c01"
+            ],
+            "aturan": "R20"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c03",
+          "S8_c02",
+          "S8_c21",
+          "S1_c04",
+          "S7_c01",
+          "S8_c11"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": false
+    },
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q24",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Seorang anggota junior CrazyMargin 41 memegang posisi long ETHUSDT senilai 250.000 USDT dengan leverage 16x. Apakah posisi ini melanggar aturan komunitas, dan jika posisi ini terancam likuidasi, berapa nilai yang ditutup sistem pada langkah partial close?",
+    "jawaban_benar": "Ya melanggar (tier 3, leverage 16x > 14x); partial close sebesar 50.000 USDT (250.000 - 200.000).",
+    "aturan_terkait": [
+      "R15",
+      "R18",
+      "R7",
+      "R9"
+    ],
+    "sumber_terkait": [
+      "S7",
+      "S4",
+      "S5"
+    ],
+    "rag": {
+      "pertanyaan": "Seorang anggota junior CrazyMargin 41 memegang posisi long ETHUSDT senilai 250.000 USDT dengan leverage 16x. Apakah posisi ini melanggar aturan komunitas, dan jika posisi ini terancam likuidasi, berapa nilai yang ditutup sistem pada langkah partial close?",
+      "jawaban": "Ya, posisi ini melanggar aturan. Jika terancam likuidasi, nilai yang ditutup sistem pada langkah partial close adalah 250.000 USDT - (250.000 USDT / 14x) = 250.000 USDT - 17.857,14 USDT = 232.142,86 USDT",
+      "abstain": false,
+      "sitasi": [
+        "S8_c19",
+        "S8_c10",
+        "S8_c11"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Anggota junior tidak boleh menggunakan leverage lebih dari 14x pada posisi di tier risk limit 2 atau lebih tinggi",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Posisi long ETHUSDT dengan leverage 16x melanggar aturan karena leverage lebih besar dari 14x untuk anggota junior",
+          "sitasi": [
+            "S8_c19"
+          ],
+          "aturan": "R18"
+        },
+        {
+          "klaim": "Jika posisi tidak memenuhi maintenance margin, sistem melikuidasi pada bankruptcy price",
+          "sitasi": [
+            "S8_c11"
+          ],
+          "aturan": "R10"
+        },
+        {
+          "klaim": "Sistem melakukan partial close dengan mengirim order IOC sebesar selisih antara position value saat ini dan nilai tier margin yang lebih rendah",
+          "sitasi": [
+            "S8_c10"
+          ],
+          "aturan": "R9"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c19",
+        "S8_c10",
+        "S8_c07",
+        "S8_c11",
+        "S8_c16",
+        "S8_c18"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Posisi ini melanggar aturan komunitas karena junior member hanya boleh menggunakan leverage maksimal 10x. Jika terancam likuidasi, nilai yang ditutup sistem pada langkah partial close adalah 15.625 USDT.",
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "retrieval_gagal",
+    "catatan": "Batas tier (200.000) tidak ada di chunk terambil; hasil 232.142,86 salah, seharusnya 50.000.",
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": null,
+    "verifikasi_prolog": null
+  },
+  {
+    "id": "Q25",
+    "jenis": "multi_sumber",
+    "pertanyaan": "Pada mode Isolated Margin, harga apa yang memicu likuidasi sebuah posisi, dan apa yang dilakukan sistem jika setelah langkah penanganan posisi maintenance margin masih belum terpenuhi?",
+    "jawaban_benar": "Likuidasi dipicu saat Mark Price mencapai liquidation price; jika maintenance margin tetap tidak terpenuhi, posisi dilikuidasi dan ditutup pada bankruptcy price.",
+    "aturan_terkait": [
+      "R11",
+      "R10"
+    ],
+    "sumber_terkait": [
+      "S5",
+      "S2"
+    ],
+    "rag": {
+      "pertanyaan": "Pada mode Isolated Margin, harga apa yang memicu likuidasi sebuah posisi, dan apa yang dilakukan sistem jika setelah langkah penanganan posisi maintenance margin masih belum terpenuhi?",
+      "jawaban": "Pada mode Isolated Margin, harga yang memicu likuidasi posisi adalah Mark Price. Sistem melikuidasi dan menutup posisi pada bankruptcy price jika setelah langkah penanganan posisi maintenance margin tidak terpenuhi.",
+      "abstain": false,
+      "sitasi": [
+        "S8_c12",
+        "S8_c04"
+      ],
+      "langkah_penalaran": [
+        {
+          "klaim": "Pada mode Isolated Margin, harga yang memicu likuidasi posisi adalah Mark Price",
+          "sitasi": [
+            "S8_c12"
+          ],
+          "aturan": "R11"
+        },
+        {
+          "klaim": "Sistem melikuidasi dan menutup posisi pada bankruptcy price jika setelah langkah penanganan posisi maintenance margin tidak terpenuhi",
+          "sitasi": [
+            "S8_c04"
+          ],
+          "aturan": "R10"
+        }
+      ],
+      "chunk_terambil": [
+        "S8_c11",
+        "S8_c04",
+        "S8_c09",
+        "S8_c10",
+        "S8_c08",
+        "S8_c12"
+      ]
+    },
+    "peringatan_rag": [],
+    "tanpa_retrieval": "Harga likuidasi: nilai posisi di bawah maintenance margin. Sistem menglikuidasi posisi jika maintenance margin belum terpenuhi setelah penanganan.",
+    "benar_rag": true,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": null,
+    "catatan": null,
+    "prolog": null,
+    "benar_prolog": null,
+    "faithfulness": {
+      "dikecualikan": [
+        "S8_c12",
+        "S8_c04"
+      ],
+      "keluaran": {
+        "pertanyaan": "Pada mode Isolated Margin, harga apa yang memicu likuidasi sebuah posisi, dan apa yang dilakukan sistem jika setelah langkah penanganan posisi maintenance margin masih belum terpenuhi?",
+        "jawaban": "Harga bankruptcy price; sistem melikuidasi dan menutup posisi",
+        "abstain": false,
+        "sitasi": [
+          "S8_c11",
+          "S8_c10"
+        ],
+        "langkah_penalaran": [
+          {
+            "klaim": "Sistem memicu likuidasi posisi jika setelah penanganan posisi, maintenance margin tidak terpenuhi",
+            "sitasi": [
+              "S8_c11"
+            ],
+            "aturan": null
+          },
+          {
+            "klaim": "Sistem melikuidasi dan menutup posisi pada bankruptcy price jika maintenance margin tidak terpenuhi",
+            "sitasi": [
+              "S8_c10"
+            ],
+            "aturan": "R10"
+          }
+        ],
+        "chunk_terambil": [
+          "S8_c11",
+          "S8_c09",
+          "S8_c10",
+          "S8_c08",
+          "S8_c20",
+          "S8_c07"
+        ]
+      },
+      "peringatan": [],
+      "abstain_setelah_dikecualikan": false,
+      "jawaban_berubah": true,
+      "catatan": "Bagian Mark Price sebagai pemicu hilang dari jawaban"
+    },
+    "verifikasi_prolog": null
+  }
+]
