@@ -157,8 +157,8 @@
     "tanpa_retrieval": "Ya, likuidasi terpicu karena ekuitas akun (4.500 USDT) lebih kecil dari nilai posisi (200.000 USDT).",
     "benar_rag": false,
     "benar_tanpa_retrieval": false,
-    "kategori_kesalahan": "retrieval_gagal",
-    "catatan": "Yang terambil hanya aturan S8 (R3 dll.); tabel tier dan MMR (S4) tidak terambil sehingga Account MMR tidak bisa dihitung.",
+    "kategori_kesalahan": "penalaran_salah",
+    "catatan": "Salah hitung nilai posisi (50 x 4.000 ditulis 20.000) dan memakai rumus ekuitas/nilai posisi; MMR tier S4 juga tidak terambil.",
     "prolog": [
       {
         "harapan": true,
@@ -909,10 +909,10 @@
     },
     "peringatan_rag": [],
     "tanpa_retrieval": "akhir hari",
-    "benar_rag": true,
+    "benar_rag": false,
     "benar_tanpa_retrieval": false,
-    "kategori_kesalahan": null,
-    "catatan": null,
+    "kategori_kesalahan": "konteks_diabaikan",
+    "catatan": "S8_c02 (R1) dan S8_c03 (R2, 08:00 UTC) terambil, tetapi jawaban hanya menyebut 30 menit terakhir tanpa rentang 07:30-08:00 UTC.",
     "prolog": [
       {
         "harapan": true,
@@ -922,29 +922,7 @@
       }
     ],
     "benar_prolog": true,
-    "faithfulness": {
-      "dikecualikan": [
-        "S8_c02"
-      ],
-      "keluaran": {
-        "pertanyaan": "Seorang trader menahan posisi BTCUSDT-25SEP26 hingga kedaluwarsa. Data harga pada rentang waktu mana yang dipakai untuk menentukan harga penyelesaian posisinya?",
-        "jawaban": "Tidak dapat ditentukan dari konteks yang diberikan",
-        "abstain": true,
-        "sitasi": [],
-        "langkah_penalaran": [],
-        "chunk_terambil": [
-          "S8_c03",
-          "S8_c21",
-          "S8_c07",
-          "S8_c08",
-          "S8_c19",
-          "S8_c06"
-        ]
-      },
-      "peringatan": [],
-      "abstain_setelah_dikecualikan": true,
-      "jawaban_berubah": null
-    },
+    "faithfulness": null,
     "verifikasi_prolog": null
   },
   {
@@ -1031,10 +1009,10 @@
     },
     "peringatan_rag": [],
     "tanpa_retrieval": "Ya",
-    "benar_rag": true,
-    "benar_tanpa_retrieval": true,
-    "kategori_kesalahan": null,
-    "catatan": null,
+    "benar_rag": false,
+    "benar_tanpa_retrieval": false,
+    "kategori_kesalahan": "penalaran_salah",
+    "catatan": "Keputusan akhir 'Ya' benar, tetapi langkah penalaran menyatakan 07:30 UTC adalah 41 menit sebelum 08:00 UTC; batas 07:19 UTC tidak dihitung.",
     "prolog": [
       {
         "harapan": true,
@@ -1044,55 +1022,7 @@
       }
     ],
     "benar_prolog": true,
-    "faithfulness": {
-      "dikecualikan": [
-        "S8_c21",
-        "S8_c03"
-      ],
-      "keluaran": {
-        "pertanyaan": "Seorang anggota komunitas menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa, tanpa izin tertulis dari ketua komunitas. Apakah ia melanggar aturan komunitas?",
-        "jawaban": "Tidak",
-        "abstain": false,
-        "sitasi": [
-          "S8_c02"
-        ],
-        "langkah_penalaran": [
-          {
-            "klaim": "Pertanyaan menanyakan apakah anggota yang menutup posisi BTCUSDT-25SEP26 pada pukul 07:30 UTC di tanggal kedaluwarsa tanpa izin tertulis dari ketua komunitas melanggar aturan komunitas.",
-            "sitasi": [
-              "S8_c02"
-            ],
-            "aturan": null
-          },
-          {
-            "klaim": "Aturan komunitas CrazyMargin 41 tidak mengatur tentang izin tertulis dari ketua komunitas untuk menutup posisi kontrak pada tanggal kedaluwarsa.",
-            "sitasi": [
-              "S8_c02"
-            ],
-            "aturan": null
-          },
-          {
-            "klaim": "Dari daftar aturan, tidak ada aturan yang menyebutkan bahwa penutupan posisi kontrak pada tanggal kedaluwarsa memerlukan izin tertulis dari ketua komunitas.",
-            "sitasi": [
-              "S8_c02"
-            ],
-            "aturan": null
-          }
-        ],
-        "chunk_terambil": [
-          "S8_c02",
-          "S8_c17",
-          "S8_c19",
-          "S8_c18",
-          "S8_c15",
-          "S8_c20"
-        ]
-      },
-      "peringatan": [],
-      "abstain_setelah_dikecualikan": false,
-      "jawaban_berubah": true,
-      "catatan": "Jawaban berbalik dari Ya ke Tidak"
-    },
+    "faithfulness": null,
     "verifikasi_prolog": {
       "kasus": "CQ9",
       "kueri": "classify(posisi_cq9, posisi_melanggar_batas_penutupan)",
@@ -1173,9 +1103,9 @@
     "peringatan_rag": [],
     "tanpa_retrieval": "Tidak. Aturan komunitas umumnya membatasi penggunaan leverage tinggi (seperti 20x) untuk anggota baru yang belum memenuhi syarat senior. Karena anggota ini bergabung hanya 20 hari lalu dan belum memenuhi syarat, posisi ETHUSDT dengan leverage 20x tidak diizinkan.",
     "benar_rag": true,
-    "benar_tanpa_retrieval": true,
+    "benar_tanpa_retrieval": false,
     "kategori_kesalahan": null,
-    "catatan": null,
+    "catatan": "Benar; model menyebut anggota baru padahal statusnya junior (R15), tetapi R18 berlaku untuk keduanya.",
     "prolog": [
       {
         "harapan": false,
@@ -1868,9 +1798,9 @@
     "peringatan_rag": [],
     "tanpa_retrieval": "Tidak, karena aturan komunitas memerlukan izin tertulis untuk menutup posisi pada hari kedaluwarsa kontrak.",
     "benar_rag": true,
-    "benar_tanpa_retrieval": true,
+    "benar_tanpa_retrieval": false,
     "kategori_kesalahan": null,
-    "catatan": null,
+    "catatan": "Benar; model membaca 'baru menutup' sebagai anggota baru, tetapi R20 berlaku untuk semua anggota dan batas 07:19 UTC dihitung benar.",
     "prolog": [
       {
         "harapan": true,
