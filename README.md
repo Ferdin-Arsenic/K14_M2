@@ -71,16 +71,16 @@ python src/rekap.py                  # tabel akurasi, faithfulness, dan kategori
 
 | Jenis | Prolog | Qwen tanpa retrieval | RAG |
 | --- | --- | --- | --- |
-| cq (12) | 12/12 | 3/12 | 8/12 |
-| parafrase (3) | 3/3 | 2/3 | 3/3 |
+| cq (12) | 12/12 | 1/12 | 6/12 |
+| parafrase (3) | 3/3 | 1/3 | 3/3 |
 | twist (4) | tidak diuji | 0/4 | 4/4 |
 | tak_terjawab (3) | tidak diuji | 2/3 | 1/3 |
 | multi_sumber (3) | tidak diuji | 0/3 | 2/3 |
-| **Total (25)** | 15/15 | **7/25** | **18/25** |
+| **Total (25)** | 15/15 | **4/25** | **16/25** |
 
-- **Faithfulness**: dari 17 jawaban RAG benar yang bersitasi, 5 terbukti memakai sitasinya (1 abstain, 4 jawaban berubah) saat chunk yang dikutip dikecualikan; 12 tetap sama karena isi S7 (house rules) dan S8 (daftar aturan) saling tumpang tindih. Ini batas desain korpus dan dicatat sebagai keterbatasan.
-- **Verifikasi neuro-simbolik**: dari 12 jawaban klasifikasi yang diperiksa, 9 konsisten dan 3 bertentangan dengan Prolog (Q02, Q03, Q07), tepat pada jawaban RAG yang salah.
-- **Kesalahan RAG**: retrieval_gagal 4 (Q02, Q03, Q07, Q24), konteks_diabaikan 1 (Q01), gagal_abstain 2 (Q20, Q22).
+- **Faithfulness**: dari 15 jawaban RAG benar yang bersitasi, 3 berubah saat seluruh chunk yang dikutip dikecualikan (Q16, Q17, Q25); 12 tetap sama karena isi S7 (house rules) dan S8 (daftar aturan) saling tumpang tindih sehingga bukti setara masih terambil. Ini batas desain korpus dan dicatat sebagai keterbatasan.
+- **Verifikasi neuro-simbolik**: dari 12 jawaban klasifikasi yang diperiksa, 9 konsisten dan 3 bertentangan dengan Prolog (Q02, Q03, Q07). Ketiganya memang salah; Q01 dan Q09 juga salah tetapi lolos karena hanya keputusan akhirnya yang diperiksa.
+- **Kesalahan RAG**: retrieval_gagal 3 (Q03, Q07, Q24), konteks_diabaikan 2 (Q01, Q08), penalaran_salah 2 (Q02, Q09), gagal_abstain 2 (Q20, Q22).
 
 ## Bonus
 
