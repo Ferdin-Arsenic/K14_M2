@@ -11,7 +11,7 @@ Dibangun di atas starter kit asisten (`wigaandini/IF4070-RAG-Starter-Kit`).
 | Anggota | Salman Hanif (13523056), Ferdin Arsenarendra Purtadi (13523117) |
 | Model Qwen | `qwen3:4b` (Qwen3, 4B parameter) melalui Ollama, temperature 0, mode berpikir dimatikan |
 | Model embedding | `bge-m3` melalui Ollama (multibahasa; pertanyaan berbahasa Indonesia, S1-S6 berbahasa Inggris) |
-| Tautan video | **ISI SETELAH VIDEO DIUNGGAH** |
+| Tautan video | https://drive.google.com/file/d/1nLJ7iP1wszybVhO9oGZzTjlNyx2wnz4y/view?usp=sharing |
 | Rilis | tag `v1.0-final` |
 
 ## Ringkasan sistem
