@@ -126,10 +126,3 @@ tests/
 doc/                   laporan
 contoh/                contoh format chunks.jsonl
 ```
-
-## Catatan
-
-- Jangan memasukkan berkas model atau indeks vektor ke repositori.
-- Mode berpikir Qwen dimatikan lewat opsi `think`; bagian `<think>` yang masih muncul dibuang otomatis.
-- Pada mesin dengan RAM terbatas, jalankan Ollama dengan `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_CONTEXT_LENGTH=4096`, `OLLAMA_MAX_LOADED_MODELS=1`, dan `OLLAMA_NUM_PARALLEL=1`, lalu tutup aplikasi lain (browser) selama evaluasi.
-- Rilis final: `git tag v1.0-final` lalu `git push origin v1.0-final`, kemudian buat release dari tag tersebut di GitHub.
